@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danish Javed — Marketing Operations & CRM Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800/80 sticky top-0 bg-slate-950/80 backdrop-blur z-50">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="font-bold text-lg tracking-tight text-white">Danish Javed<span class="text-indigo-400">.</span></a>
+      <nav class="hidden sm:flex gap-6 text-sm text-slate-300">
+        <a href="#work" class="hover:text-white transition">Work</a>
+        <a href="#certifications" class="hover:text-white transition">Certifications</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </nav>
+      <a href="#contact" class="text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg transition">
+        Hire Me
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="max-w-5xl mx-auto px-6 pt-20 pb-16">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium mb-6">
+      Available for Remote & International Roles
+    </div>
+    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white leading-tight max-w-3xl">
+      Marketing Operations & CRM Specialist turning messy pipelines into scalable growth.
+    </h1>
+    <p class="mt-5 text-lg text-slate-400 max-w-2xl leading-relaxed">
+      I build GoHighLevel systems, client onboarding workflows, email campaigns, and conversion-focused sites—backed by a BBA from NUST and custom AI skills for GHL operations.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="#work" class="bg-white text-slate-950 font-semibold px-6 py-3 rounded-lg hover:bg-slate-200 transition">
+        Explore Portfolio
+      </a>
+      <a href="https://drive.google.com/drive/folders/191u1IdQNyQyR4qcpf6Wb5Qz03IqLWRL5?usp=drive_link" target="_blank" rel="noreferrer" class="border border-slate-700 text-slate-200 font-medium px-6 py-3 rounded-lg hover:border-slate-500 transition">
+        View Raw Drive Folder ↗
+      </a>
+    </div>
+  </section>
+
+  <!-- Filterable Portfolio -->
+  <section id="work" class="max-w-5xl mx-auto px-6 py-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Selected Work</h2>
+        <p class="text-slate-400 text-sm mt-1">Organized directly from my portfolio archive across 6 core disciplines.</p>
+      </div>
+      <div id="filters" class="flex flex-wrap gap-2"></div>
+    </div>
+
+    <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications" class="max-w-5xl mx-auto px-6 py-12 border-t border-slate-800/80">
+    <h2 class="text-2xl font-bold text-white mb-2">Certifications & Credentials</h2>
+    <p class="text-slate-400 text-sm mb-6">Verified coursework and platform certifications (including HubSpot training).</p>
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div class="p-5 rounded-xl bg-slate-900 border border-slate-800 flex items-start justify-between gap-4">
+        <div>
+          <h3 class="font-semibold text-white">HubSpot Certifications</h3>
+          <p class="text-sm text-slate-400 mt-1">Completed specialized HubSpot training courses & credentials.</p>
+        </div>
+        <a href="https://drive.google.com/drive/folders/1Rn37Rte5Cx6yAXbQm1Hvayl1THdsHdg9" target="_blank" rel="noreferrer" class="text-xs text-indigo-400 hover:text-indigo-300 shrink-0">View Folder ↗</a>
+      </div>
+      <div class="p-5 rounded-xl bg-slate-900 border border-slate-800">
+        <h3 class="font-semibold text-white">Custom AI Skills (GHL Ops)</h3>
+        <p class="text-sm text-slate-400 mt-1">Built tailored GPT & Perplexity skills specifically trained to assist with GoHighLevel operations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <footer id="contact" class="max-w-5xl mx-auto px-6 py-16 border-t border-slate-800/80 text-center">
+    <h2 class="text-2xl font-bold text-white">Let’s work together</h2>
+    <p class="text-slate-400 mt-2 max-w-md mx-auto">Open to Digital Marketing Executive, CRM Specialist, and Marketing Ops opportunities.</p>
+    <div class="mt-6 flex justify-center gap-4">
+      <a href="mailto:danny.javed098@gmail.com" class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-6 py-3 rounded-lg transition">
+        Email Me
+      </a>
+    </div>
+    <p class="text-xs text-slate-500 mt-10">© 2026 Danish Javed • Islamabad, Pakistan</p>
+  </footer>
+
+  <script>
+    const categories = ["All", "GHL", "Email Marketing", "Sites", "Blog/Copywriting", "Graphic Design", "Video Editing"];
+
+    const projects = [
+      {
+        title: "GoHighLevel Pipelines & CRM Systems",
+        category: "GHL",
+        description: "End-to-end CRM setups, client onboarding pipelines, snapshots, and custom GHL operations support.",
+        link: "https://drive.google.com/drive/folders/19MHfVTcrp9NmAcf4GP0PwAbsTy-Noflg",
+        tags: ["GoHighLevel", "CRM", "Onboarding"]
+      },
+      {
+        title: "Email Marketing Campaigns",
+        category: "Email Marketing",
+        description: "Lifecycle sequences, nurture flows, and newsletter layouts designed for engagement and conversions.",
+        link: "https://drive.google.com/drive/folders/1ekIrl0zPod4Njx0sePv_djNZegLhVCtA",
+        tags: ["Email Flows", "Copy", "Retention"]
+      },
+      {
+        title: "Websites & Landing Pages",
+        category: "Sites",
+        description: "Funnel pages, client websites, and responsive layouts built to convert traffic into booked calls.",
+        link: "https://drive.google.com/drive/folders/1qKW-rPVIoka75Wu2NOVPoucQ82QSq5yF",
+        tags: ["Funnels", "Landing Pages", "UX"]
+      },
+      {
+        title: "Blog & Copywriting Samples",
+        category: "Blog/Copywriting",
+        description: "Long-form blog articles, ad copy, and persuasive messaging aligned with brand voice.",
+        link: "https://drive.google.com/drive/folders/1PkamsxSzFqWX13JF3nBjc95IiQBzi51T",
+        tags: ["SEO", "Copywriting", "Content"]
+      },
+      {
+        title: "Graphic Design Archive",
+        category: "Graphic Design",
+        description: "Social media creatives, marketing collateral, and visual assets tailored for digital campaigns.",
+        link: "https://drive.google.com/drive/folders/1SuXqhl0rwDsnn0jx_SjvzQQw13LOEE62",
+        tags: ["Branding", "Social Creatives", "Design"]
+      },
+      {
+        title: "Video Editing Showcase",
+        category: "Video Editing",
+        description: "Short-form and promotional video edits optimized for retention across social and ad channels.",
+        link: "https://drive.google.com/drive/folders/1cwpU1rFfALPvvXZvXI32ZPwieKeMNzLn",
+        tags: ["Short-Form", "Ads", "Post-Production"]
+      }
+    ];
+
+    let active = "All";
+    const filtersEl = document.getElementById("filters");
+    const gridEl = document.getElementById("grid");
+
+    function render() {
+      filtersEl.innerHTML = categories.map(cat => `
+        <button onclick="setFilter('${cat}')"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+            active === cat
+              ? 'bg-indigo-600 text-white'
+              : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-white'
+          }">
+          ${cat}
+        </button>
+      `).join("");
+
+      const filtered = active === "All" ? projects : projects.filter(p => p.category === active);
+      gridEl.innerHTML = filtered.map(p => `
+        <article class="group p-6 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-medium text-indigo-400">${p.category}</span>
+            <h3 class="text-lg font-semibold text-white mt-2 group-hover:text-indigo-300 transition">${p.title}</h3>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">${p.description}</p>
+            <div class="flex flex-wrap gap-1.5 mt-4">
+              ${p.tags.map(t => `<span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">${t}</span>`).join("")}
+            </div>
+          </div>
+          <a href="${p.link}" target="_blank" rel="noreferrer" class="mt-6 inline-flex items-center text-sm font-medium text-white hover:text-indigo-300 transition">
+            Open Samples in Drive ↗
+          </a>
+        </article>
+      `).join("");
+    }
+
+    function setFilter(cat) {
+      active = cat;
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
