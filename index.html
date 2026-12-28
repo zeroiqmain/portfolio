@@ -8,12 +8,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-light-grey: #d4d4d8;      /* zinc-300 */
-      --surface-grey: #e4e4e7;       /* zinc-200 */
-      --card-sky: #38bdf8;           /* sky-400 */
-      --card-sky-deep: #0284c7;      /* sky-600 */
+      --bg-light-grey: #d4d4d8;
       --ink-deep-blue: #0f294a;
-      --ink-white: #ffffff;
     }
 
     body {
@@ -22,38 +18,52 @@
       color: var(--ink-deep-blue);
     }
 
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Visible, high-contrast scrollbars for card tracks */
+    .scroll-track {
+      scrollbar-width: thin;
+      scrollbar-color: #0f294a rgba(255, 255, 255, 0.55);
+    }
+    .scroll-track::-webkit-scrollbar {
+      height: 10px;
+    }
+    .scroll-track::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 9999px;
+    }
+    .scroll-track::-webkit-scrollbar-thumb {
+      background: #0f294a;
+      border-radius: 9999px;
+      border: 2px solid rgba(255, 255, 255, 0.55);
+    }
+    .scroll-track::-webkit-scrollbar-thumb:hover {
+      background: #0284c7;
+    }
 
-    /* FiveX Labs-inspired subtle motion */
+    /* Asymmetrical organic cutout frame (static, no animation) */
+    .headshot-blob {
+      border-radius: 63% 37% 54% 46% / 44% 58% 42% 56%;
+    }
+
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
-    }
-    .float-slow {
-      animation: floatSlow 6s ease-in-out infinite;
-    }
-
     .sky-card {
       background: linear-gradient(160deg, #38bdf8 0%, #0ea5e9 100%);
       color: #ffffff;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .sky-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 35px -12px rgba(15, 41, 74, 0.28);
+      transform: translateY(-5px);
+      box-shadow: 0 18px 32px -12px rgba(15, 41, 74, 0.28);
     }
   </style>
 </head>
@@ -69,7 +79,8 @@
         Danish Javed<span class="text-[#0284c7]">.</span>
       </a>
       <nav class="hidden sm:flex gap-6 text-sm font-semibold text-[#0f294a]/85">
-        <a href="#work" class="hover:text-[#0284c7] transition">Projects</a>
+        <a href="#sites" class="hover:text-[#0284c7] transition">GHL Sites</a>
+        <a href="#workflows" class="hover:text-[#0284c7] transition">Workflows</a>
         <a href="#certifications" class="hover:text-[#0284c7] transition">Certifications</a>
         <a href="#contact" class="hover:text-[#0284c7] transition">Contact</a>
       </nav>
@@ -92,8 +103,8 @@
         I design GoHighLevel websites, workflow automations, and email campaigns—backed by a BBA from NUST and custom AI skills for GHL ops.
       </p>
       <div class="mt-8 flex flex-wrap gap-4">
-        <a href="#work" class="bg-[#0f294a] text-white font-bold px-6 py-3 rounded-lg hover:bg-[#0284c7] transition">
-          Browse Projects
+        <a href="#sites" class="bg-[#0f294a] text-white font-bold px-6 py-3 rounded-lg hover:bg-[#0284c7] transition">
+          Browse Sites
         </a>
         <a href="https://drive.google.com/drive/folders/191u1IdQNyQyR4qcpf6Wb5Qz03IqLWRL5?usp=drive_link" target="_blank" rel="noreferrer" class="border-2 border-[#0f294a] text-[#0f294a] font-bold px-6 py-3 rounded-lg hover:bg-[#0f294a] hover:text-white transition">
           Drive Archive ↗
@@ -101,43 +112,60 @@
       </div>
     </div>
 
-    <!-- Stylized Headshot -->
+    <!-- Static Asymmetrical Headshot Cutout -->
     <div class="lg:col-span-4 flex justify-center reveal">
-      <div class="relative w-64 sm:w-72 float-slow">
-        <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-[#0284c7] to-sky-300 opacity-75 blur-md"></div>
-        <div class="relative rounded-[2rem] bg-gradient-to-b from-sky-300 to-[#0284c7] p-2 shadow-xl overflow-hidden">
-          <div class="rounded-[1.6rem] bg-zinc-200/90 overflow-hidden aspect-[4/5] flex items-end justify-center relative">
-            <img
-              src="images/me-cutout.png"
-              alt="Danish Javed"
-              onerror="if (this.dataset.fallback !== '1') { this.dataset.fallback='1'; this.src='images/Me.jpeg'; }"
-              class="w-full h-full object-cover object-top"
-            />
-            <div class="absolute bottom-3 left-3 right-3 rounded-xl bg-[#0f294a]/90 text-white px-3.5 py-2 text-center backdrop-blur-sm">
-              <div class="text-xs font-bold tracking-wide">Danish Javed</div>
-              <div class="text-[10px] text-sky-200">CRM • Funnels • GHL Ops</div>
-            </div>
-          </div>
+      <div class="relative w-64 sm:w-72">
+        <div class="headshot-blob absolute -right-3 -bottom-2 w-full h-full bg-sky-400/55"></div>
+        <div class="headshot-blob relative w-full aspect-[4/5] bg-gradient-to-b from-sky-200 to-sky-400 border-2 border-white/80 shadow-xl overflow-hidden">
+          <img
+            src="images/me-cutout.png"
+            alt="Danish Javed"
+            onerror="if (this.dataset.fallback !== '1') { this.dataset.fallback='1'; this.src='images/Me.jpeg'; }"
+            class="w-full h-full object-cover object-top"
+          />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Swipeable / Scrollable Projects Carousel -->
-  <section id="work" class="max-w-6xl mx-auto px-6 py-12 border-t border-zinc-400/60">
+  <!-- Section 1: GHL Websites (Scrollable) -->
+  <section id="sites" class="max-w-6xl mx-auto px-6 py-12 border-t border-zinc-400/60">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal">
       <div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f294a]">Selected Work</h2>
-        <p class="text-[#0f294a]/80 text-sm mt-1 font-medium">Swipe cards horizontally, switch pages on multi-page builds, or click any preview to scroll.</p>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">Section 01</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f294a]">GHL Websites</h2>
+        <p class="text-[#0f294a]/80 text-sm mt-1 font-medium">Use the page tabs inside each card to switch views, or click any preview to scroll full-page.</p>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="scrollCarousel(-1)" aria-label="Scroll left" class="w-10 h-10 rounded-lg bg-[#0f294a] text-white hover:bg-[#0284c7] transition font-bold">←</button>
-        <button onclick="scrollCarousel(1)" aria-label="Scroll right" class="w-10 h-10 rounded-lg bg-[#0f294a] text-white hover:bg-[#0284c7] transition font-bold">→</button>
+        <button onclick="scrollTrack('sitesTrack', -1)" aria-label="Scroll sites left" class="w-10 h-10 rounded-lg bg-[#0f294a] text-white hover:bg-[#0284c7] transition font-bold">←</button>
+        <button onclick="scrollTrack('sitesTrack', 1)" aria-label="Scroll sites right" class="w-10 h-10 rounded-lg bg-[#0f294a] text-white hover:bg-[#0284c7] transition font-bold">→</button>
       </div>
     </div>
 
-    <div id="filters" class="flex flex-wrap gap-2 mb-6 reveal"></div>
-    <div id="carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-5 reveal"></div>
+    <div class="relative rounded-2xl bg-zinc-200/70 border border-zinc-400/60 p-3 sm:p-4 reveal">
+      <div class="pointer-events-none hidden sm:block absolute top-3 bottom-3 right-3 w-16 rounded-r-xl bg-gradient-to-l from-[#d4d4d8]/95 to-transparent z-10 shadow-inner"></div>
+      <div id="sitesTrack" class="scroll-track flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 pr-10"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: GHL Workflows (Scrollable) -->
+  <section id="workflows" class="max-w-6xl mx-auto px-6 py-12 border-t border-zinc-400/60">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">Section 02</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f294a]">GHL Workflows</h2>
+        <p class="text-[#0f294a]/80 text-sm mt-1 font-medium">Automation sequences, branching logic, and copy layers—swipe or scroll the track below.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="scrollTrack('workflowsTrack', -1)" aria-label="Scroll workflows left" class="w-10 h-10 rounded-lg bg-[#0f294a] text-white hover:bg-[#0284c7] transition font-bold">←</button>
+        <button onclick="scrollTrack('workflowsTrack', 1)" aria-label="Scroll workflows right" class="w-10 h-10 rounded-lg bg-[#0f294a] text-white hover:bg-[#0284c7] transition font-bold">→</button>
+      </div>
+    </div>
+
+    <div class="relative rounded-2xl bg-zinc-200/70 border border-zinc-400/60 p-3 sm:p-4 reveal">
+      <div class="pointer-events-none hidden sm:block absolute top-3 bottom-3 right-3 w-16 rounded-r-xl bg-gradient-to-l from-[#d4d4d8]/95 to-transparent z-10 shadow-inner"></div>
+      <div id="workflowsTrack" class="scroll-track flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 pr-10"></div>
+    </div>
   </section>
 
   <!-- Certifications -->
@@ -169,27 +197,24 @@
     <p class="text-xs text-[#0f294a]/70 mt-10 font-semibold">© 2026 Danish Javed • Islamabad, Pakistan</p>
   </footer>
 
-  <!-- Scrollable Full-Page Lightbox Modal -->
-  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-[#0f294a]/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-zinc-200 border border-sky-400/50 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+  <!-- Scrollable Full-Page Lightbox Modal (Aspect-Ratio Safe) -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-[#0f294a]/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-200 border border-sky-400/50 rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-5 py-3 border-b border-zinc-400/50 bg-zinc-100">
         <div>
           <h3 id="lightboxTitle" class="text-sm font-extrabold text-[#0f294a]"></h3>
-          <p class="text-[11px] text-[#0f294a]/75 font-medium">Scroll inside the frame to view the full screenshot</p>
+          <p class="text-[11px] text-[#0f294a]/75 font-medium">Scroll inside the frame to view the full screenshot at true proportions</p>
         </div>
         <button onclick="closeLightbox()" class="text-sm font-bold px-3 py-1.5 rounded-lg bg-[#0f294a] hover:bg-[#0284c7] text-white transition">Close ✕</button>
       </div>
-      <div class="overflow-y-auto flex-1 bg-zinc-900 p-4 flex justify-center">
-        <img id="lightboxImg" src="" alt="Full screenshot preview" class="max-w-full h-auto rounded-lg shadow-lg" />
+      <div class="overflow-y-auto flex-1 bg-zinc-950 p-5">
+        <img id="lightboxImg" src="" alt="Full screenshot preview" class="block w-full h-auto object-contain mx-auto rounded-lg" />
       </div>
     </div>
   </div>
 
   <script>
-    const categories = ["All", "GHL Sites", "GHL Workflows"];
-
-    const projects = [
-      // BEN WEST (Grouped Card with Mini Page Switcher)
+    const siteProjects = [
       {
         id: "ben-west",
         title: "Ben West for Oregon — GHL Site",
@@ -204,8 +229,6 @@
           { label: "Volunteer", image: "images/ben-west/screencapture-candidate-op1776-volunteer-sign-up-2026-11-30-21_17_01.png" }
         ]
       },
-
-      // OPERATION 1776 (Grouped Card with Mini Page Switcher)
       {
         id: "op-1776",
         title: "Operation 1776 — GHL Platform Site",
@@ -220,9 +243,10 @@
           { label: "Coach Mob", image: "images/operation-1776/screencapture-link-op1776-preview-08v70pLi4vwBfZAvqvWa-2026-11-30-19_58_13.png" },
           { label: "Thanks", image: "images/operation-1776/screencapture-link-op1776-preview-bN13idqlUxJqCoFHPopw-2026-11-30-19_54_05.png" }
         ]
-      },
+      }
+    ];
 
-      // GHL WORKFLOWS (SEO Audit Booking excluded; WA0027 & WA0032 updated)
+    const workflowProjects = [
       {
         id: "wf-reactivation",
         title: "Email Signup + Database Reactivation",
@@ -273,23 +297,21 @@
       }
     ];
 
-    let active = "All";
     const pageIndexState = {};
-    projects.forEach(p => { pageIndexState[p.id] = 0; });
+    [...siteProjects, ...workflowProjects].forEach(p => { pageIndexState[p.id] = 0; });
 
-    const filtersEl = document.getElementById("filters");
-    const carouselEl = document.getElementById("carousel");
     const lightboxEl = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
     const lightboxTitle = document.getElementById("lightboxTitle");
 
-    function scrollCarousel(direction) {
-      carouselEl.scrollBy({ left: direction * 380, behavior: "smooth" });
+    function scrollTrack(trackId, direction) {
+      const track = document.getElementById(trackId);
+      if (track) track.scrollBy({ left: direction * 380, behavior: "smooth" });
     }
 
     function setCardPage(projectId, idx) {
       pageIndexState[projectId] = idx;
-      render();
+      renderTracks();
     }
 
     function openLightbox(src, title) {
@@ -309,88 +331,71 @@
       if (e.target === lightboxEl) closeLightbox();
     });
 
-    function render() {
-      filtersEl.innerHTML = categories.map(cat => `
-        <button onclick="setFilter('${cat}')"
-          class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
-            active === cat
-              ? 'bg-[#0f294a] text-white'
-              : 'bg-zinc-200 text-[#0f294a] border border-zinc-400/70 hover:bg-sky-400/30'
-          }">
-          ${cat}
-        </button>
-      `).join("");
+    function buildCardHtml(p) {
+      const currentIdx = pageIndexState[p.id] || 0;
+      const currentPage = p.pages[currentIdx] || p.pages[0];
+      const safeTitle = `${p.title} — ${currentPage.label}`.replace(/'/g, "\\'");
 
-      const filtered = active === "All" ? projects : projects.filter(p => p.category === active);
-      carouselEl.innerHTML = filtered.map(p => {
-        const currentIdx = pageIndexState[p.id] || 0;
-        const currentPage = p.pages[currentIdx] || p.pages[0];
-        const safeTitle = `${p.title} — ${currentPage.label}`.replace(/'/g, "\\'");
+      const switcherHtml = p.pages.length > 1
+        ? `<div class="flex flex-wrap gap-1.5 px-4 py-2.5 bg-[#0f294a]/20 border-b border-white/25">
+             ${p.pages.map((pg, i) => `
+               <button onclick="setCardPage('${p.id}', ${i})"
+                 class="text-[10px] font-bold px-2.5 py-1 rounded-md transition ${
+                   i === currentIdx
+                     ? 'bg-[#0f294a] text-white'
+                     : 'bg-white/85 text-[#0f294a] hover:bg-white'
+                 }">
+                 ${pg.label}
+               </button>
+             `).join("")}
+           </div>`
+        : "";
 
-        const switcherHtml = p.pages.length > 1
-          ? `<div class="flex flex-wrap gap-1.5 px-4 py-2.5 bg-[#0f294a]/20 border-b border-white/25">
-               ${p.pages.map((pg, i) => `
-                 <button onclick="setCardPage('${p.id}', ${i})"
-                   class="text-[10px] font-bold px-2.5 py-1 rounded-md transition ${
-                     i === currentIdx
-                       ? 'bg-[#0f294a] text-white'
-                       : 'bg-white/80 text-[#0f294a] hover:bg-white'
-                   }">
-                   ${pg.label}
-                 </button>
-               `).join("")}
-             </div>`
-          : "";
-
-        return `
-          <article class="sky-card snap-start shrink-0 w-[86vw] sm:w-[360px] rounded-2xl flex flex-col overflow-hidden border border-white/40">
-            <div onclick="openLightbox('${currentPage.image}', '${safeTitle}')"
-                 class="h-52 bg-zinc-900 relative overflow-hidden cursor-pointer group">
-              <img src="${currentPage.image}" alt="${safeTitle}"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
-              <div class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center bg-zinc-900">
-                <span class="text-xs font-bold text-sky-300 uppercase tracking-wider">Add File</span>
-                <span class="text-[10px] text-white/75 mt-1 break-all">${currentPage.image}</span>
-              </div>
-              <div class="absolute bottom-2 right-2 bg-[#0f294a]/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-md">
-                Click to Scroll ⤢
+      return `
+        <article class="sky-card snap-start shrink-0 w-[86vw] sm:w-[360px] rounded-2xl flex flex-col overflow-hidden border border-white/40">
+          <div onclick="openLightbox('${currentPage.image}', '${safeTitle}')"
+               class="h-52 bg-zinc-900 relative overflow-hidden cursor-pointer group">
+            <img src="${currentPage.image}" alt="${safeTitle}"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
+            <div class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center bg-zinc-900">
+              <span class="text-xs font-bold text-sky-300 uppercase tracking-wider">Add File</span>
+              <span class="text-[10px] text-white/75 mt-1 break-all">${currentPage.image}</span>
+            </div>
+            <div class="absolute bottom-2 right-2 bg-[#0f294a]/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-md">
+              Click to Scroll ⤢
+            </div>
+          </div>
+          ${switcherHtml}
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0f294a]">${p.category}</span>
+              <h3 class="text-lg font-extrabold text-white mt-1">${p.title}</h3>
+              <p class="text-sm text-white/95 mt-2 leading-relaxed font-medium">${p.description}</p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                ${p.tags.map(t => `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#0f294a]/30 text-white">${t}</span>`).join("")}
               </div>
             </div>
-            ${switcherHtml}
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0f294a]">${p.category}</span>
-                <h3 class="text-lg font-extrabold text-white mt-1">${p.title}</h3>
-                <p class="text-sm text-white/95 mt-2 leading-relaxed font-medium">${p.description}</p>
-                <div class="flex flex-wrap gap-1.5 mt-4">
-                  ${p.tags.map(t => `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#0f294a]/30 text-white">${t}</span>`).join("")}
-                </div>
-              </div>
-              <button onclick="openLightbox('${currentPage.image}', '${safeTitle}')"
-                class="mt-5 inline-flex items-center text-sm font-extrabold text-[#0f294a] bg-white/90 hover:bg-white px-3.5 py-2 rounded-lg transition w-fit">
-                Preview ${currentPage.label} ⤢
-              </button>
-            </div>
-          </article>
-        `;
-      }).join("");
+            <button onclick="openLightbox('${currentPage.image}', '${safeTitle}')"
+              class="mt-5 inline-flex items-center text-sm font-extrabold text-[#0f294a] bg-white/95 hover:bg-white px-3.5 py-2 rounded-lg transition w-fit">
+              Preview ${currentPage.label} ⤢
+            </button>
+          </div>
+        </article>
+      `;
     }
 
-    function setFilter(cat) {
-      active = cat;
-      carouselEl.scrollTo({ left: 0, behavior: "smooth" });
-      render();
+    function renderTracks() {
+      document.getElementById("sitesTrack").innerHTML = siteProjects.map(buildCardHtml).join("");
+      document.getElementById("workflowsTrack").innerHTML = workflowProjects.map(buildCardHtml).join("");
     }
 
-    // Scroll progress bar
     window.addEventListener("scroll", () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
       document.getElementById("progressBar").style.width = `${pct}%`;
     });
 
-    // IntersectionObserver scroll reveals
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -402,7 +407,7 @@
 
     document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-    render();
+    renderTracks();
   </script>
 </body>
 </html>
