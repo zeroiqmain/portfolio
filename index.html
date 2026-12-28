@@ -5,192 +5,324 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Danish Javed — Marketing Operations & CRM Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #18181b;
+      color: #7dd3fc;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
+<body class="bg-zinc-900 text-sky-300 antialiased selection:bg-sky-500 selection:text-zinc-950">
 
   <!-- Header -->
-  <header class="border-b border-slate-800/80 sticky top-0 bg-slate-950/80 backdrop-blur z-50">
-    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="#" class="font-bold text-lg tracking-tight text-white">Danish Javed<span class="text-indigo-400">.</span></a>
-      <nav class="hidden sm:flex gap-6 text-sm text-slate-300">
-        <a href="#work" class="hover:text-white transition">Work</a>
-        <a href="#certifications" class="hover:text-white transition">Certifications</a>
-        <a href="#contact" class="hover:text-white transition">Contact</a>
+  <header class="border-b border-zinc-800 sticky top-0 bg-zinc-900/90 backdrop-blur z-40">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="font-bold text-lg tracking-tight text-sky-400">Danish Javed<span class="text-sky-200">.</span></a>
+      <nav class="hidden sm:flex gap-6 text-sm text-sky-300/80">
+        <a href="#work" class="hover:text-sky-200 transition">Projects</a>
+        <a href="#certifications" class="hover:text-sky-200 transition">Certifications</a>
+        <a href="#contact" class="hover:text-sky-200 transition">Contact</a>
       </nav>
-      <a href="#contact" class="text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg transition">
+      <a href="#contact" class="text-sm font-semibold bg-sky-400 hover:bg-sky-300 text-zinc-950 px-4 py-2 rounded-lg transition">
         Hire Me
       </a>
     </div>
   </header>
 
   <!-- Hero -->
-  <section class="max-w-5xl mx-auto px-6 pt-20 pb-16">
-    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium mb-6">
+  <section class="max-w-6xl mx-auto px-6 pt-20 pb-14">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-800 border border-sky-400/30 text-sky-300 text-xs font-medium mb-6">
       Available for Remote & International Roles
     </div>
-    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white leading-tight max-w-3xl">
-      Marketing Operations & CRM Specialist turning messy pipelines into scalable growth.
+    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-sky-400 leading-tight max-w-3xl">
+      Marketing Operations & CRM Specialist building GHL systems that convert.
     </h1>
-    <p class="mt-5 text-lg text-slate-400 max-w-2xl leading-relaxed">
-      I build GoHighLevel systems, client onboarding workflows, email campaigns, and conversion-focused sites—backed by a BBA from NUST and custom AI skills for GHL operations.
+    <p class="mt-5 text-base sm:text-lg text-sky-200/80 max-w-2xl leading-relaxed">
+      I design GoHighLevel websites, workflow automations, and email campaigns—backed by a BBA from NUST and custom AI skills for GHL ops.
     </p>
     <div class="mt-8 flex flex-wrap gap-4">
-      <a href="#work" class="bg-white text-slate-950 font-semibold px-6 py-3 rounded-lg hover:bg-slate-200 transition">
-        Explore Portfolio
+      <a href="#work" class="bg-sky-400 text-zinc-950 font-bold px-6 py-3 rounded-lg hover:bg-sky-300 transition">
+        Browse Projects
       </a>
-      <a href="https://drive.google.com/drive/folders/191u1IdQNyQyR4qcpf6Wb5Qz03IqLWRL5?usp=drive_link" target="_blank" rel="noreferrer" class="border border-slate-700 text-slate-200 font-medium px-6 py-3 rounded-lg hover:border-slate-500 transition">
-        View Raw Drive Folder ↗
+      <a href="https://drive.google.com/drive/folders/191u1IdQNyQyR4qcpf6Wb5Qz03IqLWRL5?usp=drive_link" target="_blank" rel="noreferrer" class="border border-sky-400/50 text-sky-300 font-medium px-6 py-3 rounded-lg hover:bg-zinc-800 transition">
+        Drive Archive ↗
       </a>
     </div>
   </section>
 
-  <!-- Filterable Portfolio -->
-  <section id="work" class="max-w-5xl mx-auto px-6 py-12">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+  <!-- Swipeable / Scrollable Projects Carousel -->
+  <section id="work" class="max-w-6xl mx-auto px-6 py-12 border-t border-zinc-800">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
       <div>
-        <h2 class="text-2xl font-bold text-white">Selected Work</h2>
-        <p class="text-slate-400 text-sm mt-1">Organized directly from my portfolio archive across 6 core disciplines.</p>
+        <h2 class="text-2xl font-bold text-sky-400">Selected Work</h2>
+        <p class="text-sky-200/70 text-sm mt-1">Swipe cards horizontally or click any preview to scroll the full screenshot.</p>
       </div>
-      <div id="filters" class="flex flex-wrap gap-2"></div>
+      <div class="flex items-center gap-2">
+        <button onclick="scrollCarousel(-1)" aria-label="Scroll left" class="w-10 h-10 rounded-lg bg-zinc-800 border border-sky-400/30 text-sky-300 hover:bg-zinc-700 transition font-bold">←</button>
+        <button onclick="scrollCarousel(1)" aria-label="Scroll right" class="w-10 h-10 rounded-lg bg-zinc-800 border border-sky-400/30 text-sky-300 hover:bg-zinc-700 transition font-bold">→</button>
+      </div>
     </div>
 
-    <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <div id="filters" class="flex flex-wrap gap-2 mb-6"></div>
+    <div id="carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-4"></div>
   </section>
 
   <!-- Certifications -->
-  <section id="certifications" class="max-w-5xl mx-auto px-6 py-12 border-t border-slate-800/80">
-    <h2 class="text-2xl font-bold text-white mb-2">Certifications & Credentials</h2>
-    <p class="text-slate-400 text-sm mb-6">Verified coursework and platform certifications (including HubSpot training).</p>
+  <section id="certifications" class="max-w-6xl mx-auto px-6 py-12 border-t border-zinc-800">
+    <h2 class="text-2xl font-bold text-sky-400 mb-2">Certifications & AI Skills</h2>
+    <p class="text-sky-200/70 text-sm mb-6">Verified coursework and specialized GoHighLevel support tools.</p>
     <div class="grid sm:grid-cols-2 gap-4">
-      <div class="p-5 rounded-xl bg-slate-900 border border-slate-800 flex items-start justify-between gap-4">
+      <div class="p-5 rounded-xl bg-zinc-800 border border-sky-400/20 flex items-start justify-between gap-4">
         <div>
-          <h3 class="font-semibold text-white">HubSpot Certifications</h3>
-          <p class="text-sm text-slate-400 mt-1">Completed specialized HubSpot training courses & credentials.</p>
+          <h3 class="font-semibold text-sky-300">HubSpot Certifications</h3>
+          <p class="text-sm text-sky-200/80 mt-1">Completed specialized HubSpot training courses and credentials.</p>
         </div>
-        <a href="https://drive.google.com/drive/folders/1Rn37Rte5Cx6yAXbQm1Hvayl1THdsHdg9" target="_blank" rel="noreferrer" class="text-xs text-indigo-400 hover:text-indigo-300 shrink-0">View Folder ↗</a>
+        <a href="https://drive.google.com/drive/folders/1Rn37Rte5Cx6yAXbQm1Hvayl1THdsHdg9" target="_blank" rel="noreferrer" class="text-xs font-medium text-sky-400 hover:text-sky-200 shrink-0">View ↗</a>
       </div>
-      <div class="p-5 rounded-xl bg-slate-900 border border-slate-800">
-        <h3 class="font-semibold text-white">Custom AI Skills (GHL Ops)</h3>
-        <p class="text-sm text-slate-400 mt-1">Built tailored GPT & Perplexity skills specifically trained to assist with GoHighLevel operations.</p>
+      <div class="p-5 rounded-xl bg-zinc-800 border border-sky-400/20">
+        <h3 class="font-semibold text-sky-300">Custom AI Skills (GHL Ops)</h3>
+        <p class="text-sm text-sky-200/80 mt-1">Created custom GPT and Perplexity skills trained to assist with GoHighLevel operations.</p>
       </div>
     </div>
   </section>
 
   <!-- Contact -->
-  <footer id="contact" class="max-w-5xl mx-auto px-6 py-16 border-t border-slate-800/80 text-center">
-    <h2 class="text-2xl font-bold text-white">Let’s work together</h2>
-    <p class="text-slate-400 mt-2 max-w-md mx-auto">Open to Digital Marketing Executive, CRM Specialist, and Marketing Ops opportunities.</p>
+  <footer id="contact" class="max-w-6xl mx-auto px-6 py-16 border-t border-zinc-800 text-center">
+    <h2 class="text-2xl font-bold text-sky-400">Let’s work together</h2>
+    <p class="text-sky-200/80 mt-2 max-w-md mx-auto">Open to Digital Marketing Executive, CRM Specialist, and Marketing Ops opportunities.</p>
     <div class="mt-6 flex justify-center gap-4">
-      <a href="mailto:danny.javed098@gmail.com" class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-6 py-3 rounded-lg transition">
-        Email Me
-      </a>
+      <a href="mailto:danny.javed098@gmail.com" class="bg-sky-400 hover:bg-sky-300 text-zinc-950 font-bold px-6 py-3 rounded-lg transition">Email Me</a>
     </div>
-    <p class="text-xs text-slate-500 mt-10">© 2026 Danish Javed • Islamabad, Pakistan</p>
+    <p class="text-xs text-sky-300/60 mt-10">© 2026 Danish Javed • Islamabad, Pakistan</p>
   </footer>
 
+  <!-- Scrollable Full-Page Lightbox Modal -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-zinc-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-sky-400/30 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-zinc-800">
+        <div>
+          <h3 id="lightboxTitle" class="text-sm font-bold text-sky-400"></h3>
+          <p class="text-[11px] text-sky-200/60">Scroll inside the frame to view the full screenshot</p>
+        </div>
+        <button onclick="closeLightbox()" class="text-sm font-semibold px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-sky-300 transition">Close ✕</button>
+      </div>
+      <div class="overflow-y-auto flex-1 bg-zinc-950 p-4 flex justify-center">
+        <img id="lightboxImg" src="" alt="Full screenshot preview" class="max-w-full h-auto rounded-lg shadow-lg" />
+      </div>
+    </div>
+  </div>
+
   <script>
-    const categories = ["All", "GHL", "Email Marketing", "Sites", "Blog/Copywriting", "Graphic Design", "Video Editing"];
+    const categories = ["All", "GHL Sites", "GHL Workflows", "Email Marketing", "Blog/Copywriting", "Graphic Design", "Video Editing"];
 
     const projects = [
+      // BEN WEST FOR OREGON
       {
-        title: "Danish's CRM Pipeline Architecture",
-        category: "GHL",
-        description: "Multi-stage lead management pipeline tracking 17 opportunities across Lead In, Confirmation & Follow-up Email stages, Long Term Nurture, Consultation Booked, SEO Audit Booked, and Manual Outreach.",
-        link: "https://drive.google.com/file/d/1gMavTlvBV-uLleg9YiP7tyIQ8Uou_nnm/view?usp=drivesdk",
-        tags: ["Pipeline", "Lead Stages", "GoHighLevel"]
+        title: "Ben West for Oregon — Home Page",
+        category: "GHL Sites",
+        image: "images/ben-west/screencapture-candidate-op1776-home-page-2026-11-30-21_15_03.png",
+        description: "Full campaign homepage built in GoHighLevel with hero messaging, endorsements, and newsletter signup.",
+        tags: ["GoHighLevel", "Site Build", "Home Page"]
       },
       {
-        title: "GoHighLevel Workflows",
-        category: "GHL",
-        description: "Automation sequences built in GoHighLevel to handle follow-ups, confirmations, and CRM stage movement.",
-        link: "https://drive.google.com/drive/folders/1axSPrW3Aj2sV0_NRnDebWnyDRjnNk_vG",
-        tags: ["Workflows", "Automation", "CRM"]
+        title: "Ben West for Oregon — Campaign Overview",
+        category: "GHL Sites",
+        image: "images/ben-west/screencapture-candidate-op1776-2026-11-30-21_35_13.png",
+        description: "Key issues, achievements, press highlights, and testimonials laid out for quick voter scanning.",
+        tags: ["GoHighLevel", "Landing Page", "UI"]
       },
       {
-        title: "GoHighLevel Funnels",
-        category: "GHL",
-        description: "Conversion funnels and capture pages built inside GoHighLevel to feed leads directly into the CRM pipeline.",
-        link: "https://drive.google.com/drive/folders/1IacFkkL4I_dh7Vlp-OiYG-VwwrhjD1HB",
-        tags: ["Funnels", "Lead Capture", "GoHighLevel"]
+        title: "Ben West for Oregon — About Page",
+        category: "GHL Sites",
+        image: "images/ben-west/screencapture-candidate-op1776-about-2026-11-30-21_16_25.png",
+        description: "Candidate biography and community service overview designed for readability and mobile devices.",
+        tags: ["GoHighLevel", "About", "Responsive"]
+      },
+      {
+        title: "Ben West for Oregon — News & Press",
+        category: "GHL Sites",
+        image: "images/ben-west/screencapture-candidate-op1776-press-2026-11-30-21_17_47.png",
+        description: "Structured press coverage archive linking local media features inside the GHL site.",
+        tags: ["GoHighLevel", "Press", "Archive"]
+      },
+      {
+        title: "Ben West for Oregon — Volunteer Sign-Up",
+        category: "GHL Sites",
+        image: "images/ben-west/screencapture-candidate-op1776-volunteer-sign-up-2026-11-30-21_17_01.png",
+        description: "Dedicated volunteer intake form connected directly to the CRM contact database.",
+        tags: ["GoHighLevel", "Form", "Lead Capture"]
       },
 
+      // OPERATION 1776
       {
-        title: "Email Marketing Campaigns",
-        category: "Email Marketing",
-        description: "Lifecycle sequences, nurture flows, and newsletter layouts designed for engagement and conversions.",
-        link: "https://drive.google.com/drive/folders/1ekIrl0zPod4Njx0sePv_djNZegLhVCtA",
-        tags: ["Email Flows", "Copy", "Retention"]
+        title: "Operation 1776 — Homepage (Desktop)",
+        category: "GHL Sites",
+        image: "images/operation-1776/screencapture-link-op1776-preview-Jte07cYDAuWborfXhu8J-2026-11-30-19_51_19.png",
+        description: "Desktop view of the automation-first execution system homepage built inside GoHighLevel.",
+        tags: ["GoHighLevel", "Desktop", "Site Build"]
       },
       {
-        title: "Websites & Landing Pages",
-        category: "Sites",
-        description: "Funnel pages, client websites, and responsive layouts built to convert traffic into booked calls.",
-        link: "https://drive.google.com/drive/folders/1qKW-rPVIoka75Wu2NOVPoucQ82QSq5yF",
-        tags: ["Funnels", "Landing Pages", "UX"]
+        title: "Operation 1776 — Homepage (Mobile)",
+        category: "GHL Sites",
+        image: "images/operation-1776/screencapture-link-op1776-preview-Jte07cYDAuWborfXhu8J-2026-11-30-19_55_40.png",
+        description: "Full scrollable mobile layout of the Operation 1776 homepage optimized for small screens.",
+        tags: ["GoHighLevel", "Mobile", "Responsive"]
       },
       {
-        title: "Blog & Copywriting Samples",
-        category: "Blog/Copywriting",
-        description: "Long-form blog articles, ad copy, and persuasive messaging aligned with brand voice.",
-        link: "https://drive.google.com/drive/folders/1PkamsxSzFqWX13JF3nBjc95IiQBzi51T",
-        tags: ["SEO", "Copywriting", "Content"]
+        title: "Operation 1776 — Pricing Page",
+        category: "GHL Sites",
+        image: "images/operation-1776/screencapture-link-op1776-preview-ctwdPlSvMWNxBVjcTgvg-2026-11-30-19_54_36.png",
+        description: "Three-tier engagement pricing matrix with pay-per-use framing and modular add-on breakdown.",
+        tags: ["GoHighLevel", "Pricing", "Conversion"]
       },
       {
-        title: "Graphic Design Archive",
-        category: "Graphic Design",
-        description: "Social media creatives, marketing collateral, and visual assets tailored for digital campaigns.",
-        link: "https://drive.google.com/drive/folders/1SuXqhl0rwDsnn0jx_SjvzQQw13LOEE62",
-        tags: ["Branding", "Social Creatives", "Design"]
+        title: "Operation 1776 — Content Coach (Desktop)",
+        category: "GHL Sites",
+        image: "images/operation-1776/screencapture-link-op1776-preview-08v70pLi4vwBfZAvqvWa-2026-11-30-19_53_10.png",
+        description: "Product landing page for Content Coach detailing voice consistency and team governance.",
+        tags: ["GoHighLevel", "Desktop", "Product Page"]
       },
       {
-        title: "Video Editing Showcase",
-        category: "Video Editing",
-        description: "Short-form and promotional video edits optimized for retention across social and ad channels.",
-        link: "https://drive.google.com/drive/folders/1cwpU1rFfALPvvXZvXI32ZPwieKeMNzLn",
-        tags: ["Short-Form", "Ads", "Post-Production"]
+        title: "Operation 1776 — Content Coach (Mobile)",
+        category: "GHL Sites",
+        image: "images/operation-1776/screencapture-link-op1776-preview-08v70pLi4vwBfZAvqvWa-2026-11-30-19_58_13.png",
+        description: "Long scrollable mobile capture of the Content Coach landing page.",
+        tags: ["GoHighLevel", "Mobile", "Responsive"]
+      },
+      {
+        title: "Operation 1776 — Thank You Page",
+        category: "GHL Sites",
+        image: "images/operation-1776/screencapture-link-op1776-preview-bN13idqlUxJqCoFHPopw-2026-11-30-19_54_05.png",
+        description: "Post-submission confirmation page guiding users to next steps and support resources.",
+        tags: ["GoHighLevel", "Confirmation", "UX"]
+      },
+
+      // GHL WORKFLOWS (SEO Audit Booking excluded)
+      {
+        title: "Email Signup + Database Reactivation",
+        category: "GHL Workflows",
+        image: "images/workflows/Email Signup + Database Reactivation.png",
+        description: "End-to-end reactivation flow handling consultation requests, apologies, intent branching, and long-term nurture.",
+        tags: ["Workflow", "Reactivation", "Branching"]
+      },
+      {
+        title: "Focused Database Reactivation",
+        category: "GHL Workflows",
+        image: "images/workflows/Focused Database Reactivation.png",
+        description: "Tag-triggered offer blast routing positive intent, negative intent, and no-reply contacts into tailored paths.",
+        tags: ["Workflow", "Intent Routing", "CRM"]
+      },
+      {
+        title: "Swarm System Workflow — Emails 271–280",
+        category: "GHL Workflows",
+        image: "images/workflows/IMG-20241016-WA0034.jpg",
+        description: "Multi-branch automated email sequence built inside the Swarm System (GoHighLevel).",
+        tags: ["Workflow", "Email Sequence", "GHL"]
+      },
+      {
+        title: "Swarm System Workflow — Emails 351–360",
+        category: "GHL Workflows",
+        image: "images/workflows/IMG-20241016-WA0035.jpg",
+        description: "Long-term nurture email builder step with custom sender values and personalization tokens.",
+        tags: ["Workflow", "Nurture", "GHL"]
+      },
+      {
+        title: "Workflow Screenshot (WA0032)",
+        category: "GHL Workflows",
+        image: "images/workflows/IMG-20241016-WA0032.jpg",
+        description: "GoHighLevel automation build screenshot from the Swarm System archive.",
+        tags: ["Workflow", "Automation", "GHL"]
+      },
+      {
+        title: "Workflow Screenshot (WA0027)",
+        category: "GHL Workflows",
+        image: "images/workflows/IMG-20241016-WA0027.jpg",
+        description: "GoHighLevel automation build screenshot from the Swarm System archive.",
+        tags: ["Workflow", "Automation", "GHL"]
       }
     ];
 
     let active = "All";
     const filtersEl = document.getElementById("filters");
-    const gridEl = document.getElementById("grid");
+    const carouselEl = document.getElementById("carousel");
+    const lightboxEl = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+
+    function scrollCarousel(direction) {
+      carouselEl.scrollBy({ left: direction * 360, behavior: "smooth" });
+    }
+
+    function openLightbox(src, title) {
+      lightboxImg.src = src;
+      lightboxTitle.textContent = title;
+      lightboxEl.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.add("hidden");
+      lightboxImg.src = "";
+      document.body.style.overflow = "";
+    }
+
+    lightboxEl.addEventListener("click", (e) => {
+      if (e.target === lightboxEl) closeLightbox();
+    });
 
     function render() {
       filtersEl.innerHTML = categories.map(cat => `
         <button onclick="setFilter('${cat}')"
-          class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
             active === cat
-              ? 'bg-indigo-600 text-white'
-              : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-white'
+              ? 'bg-sky-400 text-zinc-950'
+              : 'bg-zinc-800 text-sky-300 border border-sky-400/20 hover:bg-zinc-700'
           }">
           ${cat}
         </button>
       `).join("");
 
       const filtered = active === "All" ? projects : projects.filter(p => p.category === active);
-      gridEl.innerHTML = filtered.map(p => `
-        <article class="group p-6 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-medium text-indigo-400">${p.category}</span>
-            <h3 class="text-lg font-semibold text-white mt-2 group-hover:text-indigo-300 transition">${p.title}</h3>
-            <p class="text-sm text-slate-400 mt-2 leading-relaxed">${p.description}</p>
-            <div class="flex flex-wrap gap-1.5 mt-4">
-              ${p.tags.map(t => `<span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">${t}</span>`).join("")}
+      carouselEl.innerHTML = filtered.map(p => `
+        <article class="snap-start shrink-0 w-[85vw] sm:w-[340px] rounded-xl bg-zinc-800 border border-sky-400/20 hover:border-sky-400/60 transition flex flex-col overflow-hidden">
+          <div onclick="openLightbox('${p.image}', '${p.title.replace(/'/g, "\\'")}')"
+               class="h-52 bg-zinc-950 border-b border-zinc-700 flex items-center justify-center relative overflow-hidden cursor-pointer group">
+            <img src="${p.image}" alt="${p.title}"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
+            <div class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center bg-zinc-950">
+              <span class="text-xs font-semibold text-sky-400 uppercase tracking-wider">Add File</span>
+              <span class="text-[10px] text-sky-300/60 mt-1 break-all">${p.image}</span>
+            </div>
+            <div class="absolute bottom-2 right-2 bg-zinc-900/85 border border-sky-400/40 text-sky-300 text-[10px] font-semibold px-2 py-1 rounded">
+              Click to Scroll ⤢
             </div>
           </div>
-          <a href="${p.link}" target="_blank" rel="noreferrer" class="mt-6 inline-flex items-center text-sm font-medium text-white hover:text-indigo-300 transition">
-            Open Samples in Drive ↗
-          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-semibold text-sky-400">${p.category}</span>
+              <h3 class="text-base font-bold text-sky-300 mt-1.5">${p.title}</h3>
+              <p class="text-sm text-sky-200/80 mt-2 leading-relaxed">${p.description}</p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                ${p.tags.map(t => `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-zinc-900 border border-sky-400/20 text-sky-300">${t}</span>`).join("")}
+              </div>
+            </div>
+            <button onclick="openLightbox('${p.image}', '${p.title.replace(/'/g, "\\'")}')"
+              class="mt-5 inline-flex items-center text-sm font-semibold text-sky-400 hover:text-sky-200 transition">
+              Preview Full Page ⤢
+            </button>
+          </div>
         </article>
       `).join("");
     }
 
     function setFilter(cat) {
       active = cat;
+      carouselEl.scrollTo({ left: 0, behavior: "smooth" });
       render();
     }
 
