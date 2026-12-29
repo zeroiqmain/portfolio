@@ -18,14 +18,11 @@
       color: var(--ink-deep-blue);
     }
 
-    /* Visible, high-contrast scrollbars for card tracks */
     .scroll-track {
       scrollbar-width: thin;
       scrollbar-color: #0f294a rgba(255, 255, 255, 0.55);
     }
-    .scroll-track::-webkit-scrollbar {
-      height: 10px;
-    }
+    .scroll-track::-webkit-scrollbar { height: 10px; }
     .scroll-track::-webkit-scrollbar-track {
       background: rgba(255, 255, 255, 0.55);
       border-radius: 9999px;
@@ -35,11 +32,8 @@
       border-radius: 9999px;
       border: 2px solid rgba(255, 255, 255, 0.55);
     }
-    .scroll-track::-webkit-scrollbar-thumb:hover {
-      background: #0284c7;
-    }
+    .scroll-track::-webkit-scrollbar-thumb:hover { background: #0284c7; }
 
-    /* Asymmetrical organic cutout frame (static, no animation) */
     .headshot-blob {
       border-radius: 63% 37% 54% 46% / 44% 58% 42% 56%;
     }
@@ -91,23 +85,23 @@
   </header>
 
   <!-- Hero -->
-  <section class="max-w-6xl mx-auto px-6 pt-16 pb-14 grid lg:grid-cols-12 gap-10 items-center">
+  <section class="max-w-6xl mx-auto px-6 pt-16 pb-10 grid lg:grid-cols-12 gap-10 items-center">
     <div class="lg:col-span-8 reveal">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/25 border border-[#0284c7]/30 text-[#0f294a] text-xs font-bold mb-5">
-        Available for Remote & International Roles
+        Marketing Operations • CRM • Technical Support
       </div>
       <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0f294a] leading-tight">
         Marketing Operations & CRM Specialist building GHL systems that convert.
       </h1>
       <p class="mt-5 text-base sm:text-lg text-[#0f294a]/85 max-w-2xl leading-relaxed font-medium">
-        I design GoHighLevel websites, workflow automations, and email campaigns—backed by a BBA from NUST and custom AI skills for GHL ops.
+        Experienced in GoHighLevel, Google Workspace, automations, and data integrations—turning messy onboarding and support workflows into documented systems.
       </p>
       <div class="mt-8 flex flex-wrap gap-4">
         <a href="#sites" class="bg-[#0f294a] text-white font-bold px-6 py-3 rounded-lg hover:bg-[#0284c7] transition">
           Browse Sites
         </a>
-        <a href="https://drive.google.com/drive/folders/191u1IdQNyQyR4qcpf6Wb5Qz03IqLWRL5?usp=drive_link" target="_blank" rel="noreferrer" class="border-2 border-[#0f294a] text-[#0f294a] font-bold px-6 py-3 rounded-lg hover:bg-[#0f294a] hover:text-white transition">
-          Drive Archive ↗
+        <a href="#certifications" class="border-2 border-[#0f294a] text-[#0f294a] font-bold px-6 py-3 rounded-lg hover:bg-[#0f294a] hover:text-white transition">
+          View 29 Certifications
         </a>
       </div>
     </div>
@@ -128,7 +122,29 @@
     </div>
   </section>
 
-  <!-- Section 1: GHL Websites (Scrollable) -->
+  <!-- Resume Impact Strip -->
+  <section class="max-w-6xl mx-auto px-6 pb-12 reveal">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="rounded-xl bg-zinc-200/85 border border-zinc-400/60 p-4">
+        <div class="text-2xl font-extrabold text-[#0f294a]">50+</div>
+        <div class="text-xs font-semibold text-[#0f294a]/80 mt-0.5">GHL Subaccounts & Snapshots Built</div>
+      </div>
+      <div class="rounded-xl bg-zinc-200/85 border border-zinc-400/60 p-4">
+        <div class="text-2xl font-extrabold text-[#0f294a]">20+</div>
+        <div class="text-xs font-semibold text-[#0f294a]/80 mt-0.5">Clients Onboarded Across Platforms</div>
+      </div>
+      <div class="rounded-xl bg-zinc-200/85 border border-zinc-400/60 p-4">
+        <div class="text-2xl font-extrabold text-[#0f294a]">6,000+</div>
+        <div class="text-xs font-semibold text-[#0f294a]/80 mt-0.5">Monthly Visitors (Gabe's Game SEO)</div>
+      </div>
+      <div class="rounded-xl bg-zinc-200/85 border border-zinc-400/60 p-4">
+        <div class="text-2xl font-extrabold text-[#0f294a]">+115%</div>
+        <div class="text-xs font-semibold text-[#0f294a]/80 mt-0.5">Engagement Lift (SangSaaz Growth)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: GHL Websites -->
   <section id="sites" class="max-w-6xl mx-auto px-6 py-12 border-t border-zinc-400/60">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal">
       <div>
@@ -148,7 +164,7 @@
     </div>
   </section>
 
-  <!-- Section 2: GHL Workflows (Scrollable) -->
+  <!-- Section 2: GHL Workflows -->
   <section id="workflows" class="max-w-6xl mx-auto px-6 py-12 border-t border-zinc-400/60">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal">
       <div>
@@ -168,48 +184,54 @@
     </div>
   </section>
 
-  <!-- Certifications -->
+  <!-- Section 3: Certifications (Scrollable Cards + PDF/Image Lightbox) -->
   <section id="certifications" class="max-w-6xl mx-auto px-6 py-12 border-t border-zinc-400/60">
-    <h2 class="text-2xl font-extrabold text-[#0f294a] mb-2 reveal">Certifications & AI Skills</h2>
-    <p class="text-[#0f294a]/80 text-sm mb-6 font-medium reveal">Verified coursework and specialized GoHighLevel support tools.</p>
-    <div class="grid sm:grid-cols-2 gap-5 reveal">
-      <div class="sky-card p-6 rounded-2xl flex items-start justify-between gap-4">
-        <div>
-          <h3 class="font-bold text-white text-lg">HubSpot Certifications</h3>
-          <p class="text-sm text-white/95 mt-1 leading-relaxed">Completed specialized HubSpot training courses and credentials.</p>
-        </div>
-        <a href="https://drive.google.com/drive/folders/1Rn37Rte5Cx6yAXbQm1Hvayl1THdsHdg9" target="_blank" rel="noreferrer" class="text-xs font-bold bg-[#0f294a] text-white px-3 py-1.5 rounded-lg hover:bg-white hover:text-[#0f294a] transition shrink-0">View ↗</a>
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">Section 03</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f294a]">Certifications & Credentials</h2>
+        <p class="text-[#0f294a]/80 text-sm mt-1 font-medium">Switch between certificates inside each issuer card or open any PDF/image directly in the viewer.</p>
       </div>
-      <div class="sky-card p-6 rounded-2xl">
-        <h3 class="font-bold text-white text-lg">Custom AI Skills (GHL Ops)</h3>
-        <p class="text-sm text-white/95 mt-1 leading-relaxed">Created custom GPT and Perplexity skills trained to assist with GoHighLevel operations.</p>
+      <div class="flex items-center gap-2">
+        <button onclick="scrollTrack('certsTrack', -1)" aria-label="Scroll certifications left" class="w-10 h-10 rounded-lg bg-[#0f294a] text-white hover:bg-[#0284c7] transition font-bold">←</button>
+        <button onclick="scrollTrack('certsTrack', 1)" aria-label="Scroll certifications right" class="w-10 h-10 rounded-lg bg-[#0f294a] text-white hover:bg-[#0284c7] transition font-bold">→</button>
       </div>
+    </div>
+
+    <div class="relative rounded-2xl bg-zinc-200/70 border border-zinc-400/60 p-3 sm:p-4 reveal">
+      <div class="pointer-events-none hidden sm:block absolute top-3 bottom-3 right-3 w-16 rounded-r-xl bg-gradient-to-l from-[#d4d4d8]/95 to-transparent z-10 shadow-inner"></div>
+      <div id="certsTrack" class="scroll-track flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 pr-10"></div>
     </div>
   </section>
 
   <!-- Contact -->
   <footer id="contact" class="max-w-6xl mx-auto px-6 py-16 border-t border-zinc-400/60 text-center reveal">
     <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f294a]">Let’s work together</h2>
-    <p class="text-[#0f294a]/80 mt-2 max-w-md mx-auto font-medium">Open to Digital Marketing Executive, CRM Specialist, and Marketing Ops opportunities.</p>
+    <p class="text-[#0f294a]/80 mt-2 max-w-md mx-auto font-medium">BBA (NUST) • GRE 318/340 • Open to Digital Marketing, CRM & Marketing Ops roles.</p>
     <div class="mt-6 flex justify-center gap-4">
       <a href="mailto:danny.javed098@gmail.com" class="bg-[#0f294a] hover:bg-[#0284c7] text-white font-bold px-6 py-3 rounded-lg transition">Email Me</a>
     </div>
     <p class="text-xs text-[#0f294a]/70 mt-10 font-semibold">© 2026 Danish Javed • Islamabad, Pakistan</p>
   </footer>
 
-  <!-- Scrollable Full-Page Lightbox Modal (Aspect-Ratio Safe) -->
+  <!-- Lightbox Modal (Supports Images & PDFs) -->
   <div id="lightbox" class="hidden fixed inset-0 z-50 bg-[#0f294a]/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-zinc-200 border border-sky-400/50 rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-5 py-3 border-b border-zinc-400/50 bg-zinc-100">
+      <div class="flex items-center justify-between gap-4 px-5 py-3 border-b border-zinc-400/50 bg-zinc-100">
         <div>
           <h3 id="lightboxTitle" class="text-sm font-extrabold text-[#0f294a]"></h3>
-          <p class="text-[11px] text-[#0f294a]/75 font-medium">Scroll inside the frame to view the full screenshot at true proportions</p>
+          <p id="lightboxSub" class="text-[11px] text-[#0f294a]/75 font-medium"></p>
         </div>
-        <button onclick="closeLightbox()" class="text-sm font-bold px-3 py-1.5 rounded-lg bg-[#0f294a] hover:bg-[#0284c7] text-white transition">Close ✕</button>
+        <div class="flex items-center gap-2">
+          <a id="lightboxDriveLink" href="#" target="_blank" rel="noreferrer" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white transition">
+            Open in Drive ↗
+          </a>
+          <button onclick="closeLightbox()" class="text-sm font-bold px-3 py-1.5 rounded-lg bg-[#0f294a] hover:bg-[#0284c7] text-white transition">
+            Close ✕
+          </button>
+        </div>
       </div>
-      <div class="overflow-y-auto flex-1 bg-zinc-950 p-5">
-        <img id="lightboxImg" src="" alt="Full screenshot preview" class="block w-full h-auto object-contain mx-auto rounded-lg" />
-      </div>
+      <div id="lightboxBody" class="overflow-y-auto flex-1 bg-zinc-950 p-5"></div>
     </div>
   </div>
 
@@ -222,11 +244,11 @@
         description: "Multi-page campaign build in GoHighLevel covering messaging, endorsements, press, and volunteer capture.",
         tags: ["GoHighLevel", "Multi-Page", "Campaign"],
         pages: [
-          { label: "Home", image: "images/ben-west/screencapture-candidate-op1776-home-page-2026-11-30-21_15_03.png" },
-          { label: "Overview", image: "images/ben-west/screencapture-candidate-op1776-2026-11-30-21_35_13.png" },
-          { label: "About", image: "images/ben-west/screencapture-candidate-op1776-about-2026-11-30-21_16_25.png" },
-          { label: "Press", image: "images/ben-west/screencapture-candidate-op1776-press-2026-11-30-21_17_47.png" },
-          { label: "Volunteer", image: "images/ben-west/screencapture-candidate-op1776-volunteer-sign-up-2026-11-30-21_17_01.png" }
+          { label: "Home", file: "images/ben-west/screencapture-candidate-op1776-home-page-2026-11-30-21_15_03.png", drive: "https://drive.google.com/file/d/1f4XdFbXHHW9IM49OKf9RRvYDqx8jJgFj/view?usp=drivesdk" },
+          { label: "Overview", file: "images/ben-west/screencapture-candidate-op1776-2026-11-30-21_35_13.png", drive: "https://drive.google.com/file/d/1MDiQNI9yrTv_uoV8N9xS9zGDPaqsKrPR/view?usp=drivesdk" },
+          { label: "About", file: "images/ben-west/screencapture-candidate-op1776-about-2026-11-30-21_16_25.png", drive: "https://drive.google.com/file/d/16yckk0kI3i8IG5IXeeqh3ZYjT1R2K40p/view?usp=drivesdk" },
+          { label: "Press", file: "images/ben-west/screencapture-candidate-op1776-press-2026-11-30-21_17_47.png", drive: "https://drive.google.com/file/d/1Cz_XTZaDimbYHVDfT7gjeMBUO93T5Z8Q/view?usp=drivesdk" },
+          { label: "Volunteer", file: "images/ben-west/screencapture-candidate-op1776-volunteer-sign-up-2026-11-30-21_17_01.png", drive: "https://drive.google.com/file/d/1JwXXNEIdoFI7M9YUBd_FnuxmnqR-ZzIj/view?usp=drivesdk" }
         ]
       },
       {
@@ -236,12 +258,12 @@
         description: "Automation-first execution system pages, pricing tiers, Content Coach views, and desktop/mobile layouts.",
         tags: ["GoHighLevel", "Desktop + Mobile", "Pricing"],
         pages: [
-          { label: "Home", image: "images/operation-1776/screencapture-link-op1776-preview-Jte07cYDAuWborfXhu8J-2026-11-30-19_51_19.png" },
-          { label: "Mobile", image: "images/operation-1776/screencapture-link-op1776-preview-Jte07cYDAuWborfXhu8J-2026-11-30-19_55_40.png" },
-          { label: "Pricing", image: "images/operation-1776/screencapture-link-op1776-preview-ctwdPlSvMWNxBVjcTgvg-2026-11-30-19_54_36.png" },
-          { label: "Coach", image: "images/operation-1776/screencapture-link-op1776-preview-08v70pLi4vwBfZAvqvWa-2026-11-30-19_53_10.png" },
-          { label: "Coach Mob", image: "images/operation-1776/screencapture-link-op1776-preview-08v70pLi4vwBfZAvqvWa-2026-11-30-19_58_13.png" },
-          { label: "Thanks", image: "images/operation-1776/screencapture-link-op1776-preview-bN13idqlUxJqCoFHPopw-2026-11-30-19_54_05.png" }
+          { label: "Home", file: "images/operation-1776/screencapture-link-op1776-preview-Jte07cYDAuWborfXhu8J-2026-11-30-19_51_19.png", drive: "https://drive.google.com/file/d/1tjNG3nh9BVVFdHaBnrbfPXmIn4w1O3nB/view?usp=drivesdk" },
+          { label: "Mobile", file: "images/operation-1776/screencapture-link-op1776-preview-Jte07cYDAuWborfXhu8J-2026-11-30-19_55_40.png", drive: "https://drive.google.com/file/d/1YsUPXQHuq2c84HQh1Jbmz-jkVDAvjWIg/view?usp=drivesdk" },
+          { label: "Pricing", file: "images/operation-1776/screencapture-link-op1776-preview-ctwdPlSvMWNxBVjcTgvg-2026-11-30-19_54_36.png", drive: "https://drive.google.com/file/d/1N2lOsIb4tEbqdVq6DDUmhZ7-lphTG4MG/view?usp=drivesdk" },
+          { label: "Coach", file: "images/operation-1776/screencapture-link-op1776-preview-08v70pLi4vwBfZAvqvWa-2026-11-30-19_53_10.png", drive: "https://drive.google.com/file/d/1vWOX1TCRA34B4kNx2g9qNTnxkjPsDVZR/view?usp=drivesdk" },
+          { label: "Coach Mob", file: "images/operation-1776/screencapture-link-op1776-preview-08v70pLi4vwBfZAvqvWa-2026-11-30-19_58_13.png", drive: "https://drive.google.com/file/d/1BbNXUVuoBPhcjyf2qmTmROowcBFalXZd/view?usp=drivesdk" },
+          { label: "Thanks", file: "images/operation-1776/screencapture-link-op1776-preview-bN13idqlUxJqCoFHPopw-2026-11-30-19_54_05.png", drive: "https://drive.google.com/file/d/1Ovy0HrlLGpOVVJrpXmlrD5P22ouvqQzR/view?usp=drivesdk" }
         ]
       }
     ];
@@ -253,7 +275,7 @@
         category: "GHL Workflows",
         description: "End-to-end reactivation flow handling consultation requests, apologies, intent branching, and long-term nurture.",
         tags: ["Workflow", "Reactivation", "Branching"],
-        pages: [{ label: "Flow", image: "images/workflows/Email Signup + Database Reactivation.png" }]
+        pages: [{ label: "Flow", file: "images/workflows/Email Signup + Database Reactivation.png", drive: "https://drive.google.com/file/d/1fs9MSFCXqIQFjzV_glcLkhcFOsYl3bOg/view?usp=drivesdk" }]
       },
       {
         id: "wf-focused-reactivation",
@@ -261,7 +283,7 @@
         category: "GHL Workflows",
         description: "Tag-triggered offer blast routing positive intent, negative intent, and no-reply contacts into tailored paths.",
         tags: ["Workflow", "Intent Routing", "CRM"],
-        pages: [{ label: "Flow", image: "images/workflows/Focused Database Reactivation.png" }]
+        pages: [{ label: "Flow", file: "images/workflows/Focused Database Reactivation.png", drive: "https://drive.google.com/file/d/1r_Jb_Q8BCKKCzOND0T-hNhwPy1GJlEMt/view?usp=drivesdk" }]
       },
       {
         id: "wf-branching-randomness",
@@ -269,7 +291,7 @@
         category: "GHL Workflows",
         description: "Highlights workflow branching mechanics and how randomness distributes contacts across test/nurture paths.",
         tags: ["Branching", "Random Split", "GHL"],
-        pages: [{ label: "Logic", image: "images/workflows/IMG-20241016-WA0027.jpg" }]
+        pages: [{ label: "Logic", file: "images/workflows/IMG-20241016-WA0027.jpg", drive: "https://drive.google.com/file/d/1zz2EdtJ79N2eGr7P3DW3iQwWRobEXhAG/view?usp=drivesdk" }]
       },
       {
         id: "wf-copy-breakdown",
@@ -277,7 +299,7 @@
         category: "GHL Workflows",
         description: "Highlights the email copy and personalization tokens used inside the automated follow-up sequence.",
         tags: ["Copywriting", "Tokens", "GHL"],
-        pages: [{ label: "Copy", image: "images/workflows/IMG-20241016-WA0032.jpg" }]
+        pages: [{ label: "Copy", file: "images/workflows/IMG-20241016-WA0032.jpg", drive: "https://drive.google.com/file/d/1QbZrlTq10xffLpyOfsFELKT3Wt9ZrTil/view?usp=drivesdk" }]
       },
       {
         id: "wf-swarm-271",
@@ -285,7 +307,7 @@
         category: "GHL Workflows",
         description: "Multi-branch automated email sequence built inside the Swarm System (GoHighLevel).",
         tags: ["Workflow", "Email Sequence", "GHL"],
-        pages: [{ label: "271–280", image: "images/workflows/IMG-20241016-WA0034.jpg" }]
+        pages: [{ label: "271–280", file: "images/workflows/IMG-20241016-WA0034.jpg", drive: "https://drive.google.com/file/d/1BLaO2z0clFt7ZHc6Qu-L181lWnBRvshe/view?usp=drivesdk" }]
       },
       {
         id: "wf-swarm-351",
@@ -293,16 +315,97 @@
         category: "GHL Workflows",
         description: "Long-term nurture email builder step with custom sender values and personalization tokens.",
         tags: ["Workflow", "Nurture", "GHL"],
-        pages: [{ label: "351–360", image: "images/workflows/IMG-20241016-WA0035.jpg" }]
+        pages: [{ label: "351–360", file: "images/workflows/IMG-20241016-WA0035.jpg", drive: "https://drive.google.com/file/d/18Rp9fQB8m1wMOslh2Tb3jagsGItQNePU/view?usp=drivesdk" }]
+      }
+    ];
+
+    const certProjects = [
+      {
+        id: "cert-ghl",
+        title: "GoHighLevel & Extendly",
+        category: "CRM Certification",
+        description: "Certified Admin badge plus Extendly Academy for HighLevel certification levels 1–3.",
+        tags: ["GHL Admin", "Extendly L1–L3"],
+        pages: [
+          { label: "Admin Badge", file: "certs/ghl/Admin Badge.png", drive: "https://drive.google.com/file/d/1vtsKXJ6RRIJrxJoaNNt5h1ytjuTrBig9/view?usp=drivesdk" },
+          { label: "Extendly L3", file: "certs/ghl/Extendly L3.png", drive: "https://drive.google.com/file/d/1xLUYnt1W_z-pqr45XMH940rhrlHJ53bB/view?usp=drivesdk" },
+          { label: "Extendly L2", file: "certs/ghl/Extendly L2.png", drive: "https://drive.google.com/file/d/1IJeRN1Q0a2XEL9PEX9Kdozb9ztc972J4/view?usp=drivesdk" },
+          { label: "Extendly L1", file: "certs/ghl/Extendly L1.png", drive: "https://drive.google.com/file/d/1wYMErE7s_T5fNGzPxij3-yfR3a0KWX1w/view?usp=drivesdk" }
+        ]
+      },
+      {
+        id: "cert-hubspot",
+        title: "HubSpot Academy",
+        category: "Inbound & CRM",
+        description: "Completed HubSpot Academy training courses across Email Marketing, SEO, Social Media, Digital Marketing, and Sales Hub.",
+        tags: ["Email", "SEO I & II", "Sales Hub"],
+        pages: [
+          { label: "Email Mktg", file: "certs/hubspot/Email Marketing.png", drive: "https://drive.google.com/file/d/11W3Na8WbNQVDkHITpn445WSNO5yNbKsP/view?usp=drivesdk" },
+          { label: "Sales Hub", file: "certs/hubspot/Sales Hub Software.png", drive: "https://drive.google.com/file/d/1yccHgWHYyL64NCRQ513HbJAqoiBz8o5s/view?usp=drivesdk" },
+          { label: "Digital Mktg", file: "certs/hubspot/Digital Marketing.png", drive: "https://drive.google.com/file/d/1FVau_cvv5hPkoqYMf0zn4P_9xn3XNDao/view?usp=drivesdk" },
+          { label: "SEO II", file: "certs/hubspot/SEO II.png", drive: "https://drive.google.com/file/d/1KBgNg_6lQ8a2qeWUXtq0FjgmGy0WYDJj/view?usp=drivesdk" },
+          { label: "SEO I", file: "certs/hubspot/SEO I.png", drive: "https://drive.google.com/file/d/1-P45ZdN4OfgGEKXwkEFAlhj2n4kfkcj5/view?usp=drivesdk" },
+          { label: "Social II", file: "certs/hubspot/Social Media Marketing II.png", drive: "https://drive.google.com/file/d/1M_9640f42My3UluS_X7GWHWHq6HC_GZG/view?usp=drivesdk" }
+        ]
+      },
+      {
+        id: "cert-google",
+        title: "Google Ads & Measurement",
+        category: "Paid Media",
+        description: "Certifications covering AI-powered performance & shopping ads, search, display, video, creative, measurement, and offline sales.",
+        tags: ["Search", "Display", "Video", "AI Ads"],
+        pages: [
+          { label: "Perf Ads", file: "certs/google/AI Powered Performance Ads Certification.png", drive: "https://drive.google.com/file/d/18J6FCqZQwRtKLb54PFKT-FI8wC9sUDNO/view?usp=drivesdk" },
+          { label: "Shopping", file: "certs/google/AI Powered Shopping Ads Certification.png", drive: "https://drive.google.com/file/d/1TdtzrbkU_SnX4S8YISVbvTCfRbWPVwI6/view?usp=drivesdk" },
+          { label: "Search", file: "certs/google/Search Certification.png", drive: "https://drive.google.com/file/d/1cOFj9Pqr6XUIBscqsj-YAnSMsQu47eFH/view?usp=drivesdk" },
+          { label: "Display PDF", file: "certs/google/Display Professional Certification.pdf", drive: "https://drive.google.com/file/d/1i07ib7gqAnvRe2ZmJssDkv1HC6OwaULT/view?usp=drivesdk" },
+          { label: "Video PDF", file: "certs/google/Video Professional Certification.pdf", drive: "https://drive.google.com/file/d/1vzkdI9snfiZ4cgxmMuux3OUfa4-tSsUH/view?usp=drivesdk" },
+          { label: "Measurement", file: "certs/google/Measurement Certification.png", drive: "https://drive.google.com/file/d/1-ZHpkwI90Dv_tFeipqVFs50zuPJnhi3t/view?usp=drivesdk" },
+          { label: "Creative", file: "certs/google/Creative Certification.png", drive: "https://drive.google.com/file/d/14-StPKqcmZgMY-svLWpHOuy3VICbafWs/view?usp=drivesdk" },
+          { label: "Offline Sales", file: "certs/google/Grow Offline Sales Certification.png", drive: "https://drive.google.com/file/d/1o_NHw-gJzhtgqSwfftLlgKZ8-6DOEOGd/view?usp=drivesdk" },
+          { label: "Video PNG", file: "certs/google/Video Certification.png", drive: "https://drive.google.com/file/d/1JuEimld6VdpeJBa5lOAgeW2fb3lumd7r/view?usp=drivesdk" }
+        ]
+      },
+      {
+        id: "cert-coursera",
+        title: "Google & UC Davis (Coursera)",
+        category: "Specializations",
+        description: "7-course Google Digital Marketing & E-commerce Professional Certificate plus SEO and Project Management credentials.",
+        tags: ["E-Commerce", "SEO", "Project Mgmt"],
+        pages: [
+          { label: "Prof Cert PDF", file: "certs/coursera/Google Digital Marketing & E-commerce.pdf", drive: "https://drive.google.com/file/d/1PMeV3oG5WT3wb336CjHxU93FBYWHsT-a/view?usp=drivesdk" },
+          { label: "Cert PNG", file: "certs/coursera/Digital Marketing & Ecommerce Certificate.png", drive: "https://drive.google.com/file/d/1rSKSD3fJFdj6e4nYEcW6nYTbjwXimZwC/view?usp=drivesdk" },
+          { label: "SEO Fund.", file: "certs/coursera/Google SEO Fundamentals.pdf", drive: "https://drive.google.com/file/d/1_co3UTFBp5o0Gih7q057XnQrRNhDSPbb/view?usp=drivesdk" },
+          { label: "Intro SEO", file: "certs/coursera/Introduction to Google SEO Certificate.pdf", drive: "https://drive.google.com/file/d/1CMcOedH6Tz3hVqwCHD17gPRY_4nScTEQ/view?usp=drivesdk" },
+          { label: "Project Mgmt", file: "certs/coursera/Foundations of Project Management.pdf", drive: "https://drive.google.com/file/d/1LeA8RsjMNhtgsPand-v0wXcTOa_JCaCB/view?usp=drivesdk" },
+          { label: "Analytics", file: "certs/coursera/Marketing Analytics and Measurement.pdf", drive: "https://drive.google.com/file/d/1-5A-HswaXwqPF0oQLEmy5H3dAb1PewEZ/view?usp=drivesdk" },
+          { label: "Stores", file: "certs/coursera/Build, Launch, and Manage E- commerce Stores.pdf", drive: "https://drive.google.com/file/d/1LZ9-cPqHIXVoFSRbpNQI5buYUm1OTS99/view?usp=drivesdk" },
+          { label: "Loyalty", file: "certs/coursera/Develop Customer Loyalty Online.pdf", drive: "https://drive.google.com/file/d/1jbOxycO-fH_bJzzBSw_RzGWeFEpaahci/view?usp=drivesdk" }
+        ]
+      },
+      {
+        id: "cert-tools",
+        title: "Semrush, Woodpecker & ClickUp",
+        category: "Tool Credentials",
+        description: "Lead generation, SEO growth, cold email deliverability, and ClickUp workspace foundations.",
+        tags: ["Semrush", "Woodpecker", "ClickUp"],
+        pages: [
+          { label: "Semrush SEO", file: "certs/semrush/How to Boost Lead Generation with SEO.pdf", drive: "https://drive.google.com/file/d/1oyXKITjNUJNEAQBWDr1KhjGnX2OskTVc/view?usp=drivesdk" },
+          { label: "Lead Gen", file: "certs/semrush/Lead Generation Accelerator.pdf", drive: "https://drive.google.com/file/d/1kQKh2rsFe19isoF4Jnn9io7g1hXJk5Uu/view?usp=drivesdk" },
+          { label: "Woodpecker", file: "certs/woodpecker/Cold Email Course.jpeg", drive: "https://drive.google.com/file/d/1rw-UeTiX6gKGdlkhYMbYSXFkkWJfLCPb/view?usp=drivesdk" },
+          { label: "ClickUp", file: "certs/clickup/Ckickup Novice.pdf", drive: "https://drive.google.com/file/d/1l3dU_dImU1pbvPGGzLaLwZ9XAYQMVF5P/view?usp=drivesdk" }
+        ]
       }
     ];
 
     const pageIndexState = {};
-    [...siteProjects, ...workflowProjects].forEach(p => { pageIndexState[p.id] = 0; });
+    [...siteProjects, ...workflowProjects, ...certProjects].forEach(p => { pageIndexState[p.id] = 0; });
 
     const lightboxEl = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxBody = document.getElementById("lightboxBody");
     const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxSub = document.getElementById("lightboxSub");
+    const lightboxDriveLink = document.getElementById("lightboxDriveLink");
 
     function scrollTrack(trackId, direction) {
       const track = document.getElementById(trackId);
@@ -314,16 +417,31 @@
       renderTracks();
     }
 
-    function openLightbox(src, title) {
-      lightboxImg.src = src;
+    function openLightbox(file, title, driveUrl) {
+      const isPdf = file.toLowerCase().endsWith(".pdf");
       lightboxTitle.textContent = title;
+      lightboxSub.textContent = isPdf
+        ? "PDF preview — use the Drive button if your browser blocks local PDF embeds"
+        : "Scroll inside the frame to view the full screenshot at true proportions";
+      lightboxDriveLink.href = driveUrl || "#";
+
+      if (isPdf) {
+        lightboxBody.innerHTML = `
+          <iframe src="${file}" title="${title}" class="w-full h-[72vh] rounded-lg bg-white border-0"></iframe>
+        `;
+      } else {
+        lightboxBody.innerHTML = `
+          <img src="${file}" alt="${title}" class="block w-full h-auto object-contain mx-auto rounded-lg" />
+        `;
+      }
+
       lightboxEl.classList.remove("hidden");
       document.body.style.overflow = "hidden";
     }
 
     function closeLightbox() {
       lightboxEl.classList.add("hidden");
-      lightboxImg.src = "";
+      lightboxBody.innerHTML = "";
       document.body.style.overflow = "";
     }
 
@@ -334,7 +452,11 @@
     function buildCardHtml(p) {
       const currentIdx = pageIndexState[p.id] || 0;
       const currentPage = p.pages[currentIdx] || p.pages[0];
-      const safeTitle = `${p.title} — ${currentPage.label}`.replace(/'/g, "\\'");
+      const isPdf = currentPage.file.toLowerCase().endsWith(".pdf");
+      const fullTitle = `${p.title} — ${currentPage.label}`;
+      const safeTitle = fullTitle.replace(/'/g, "\\'");
+      const safeFile = currentPage.file.replace(/'/g, "\\'");
+      const safeDrive = (currentPage.drive || "").replace(/'/g, "\\'");
 
       const switcherHtml = p.pages.length > 1
         ? `<div class="flex flex-wrap gap-1.5 px-4 py-2.5 bg-[#0f294a]/20 border-b border-white/25">
@@ -351,19 +473,27 @@
            </div>`
         : "";
 
+      const previewVisual = isPdf
+        ? `<div class="w-full h-full flex flex-col items-center justify-center p-5 text-center bg-zinc-900">
+             <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded bg-sky-400/20 text-sky-300 border border-sky-400/40">PDF Credential</span>
+             <span class="text-sm font-bold text-white mt-2.5">${currentPage.label}</span>
+             <span class="text-[10px] text-white/65 mt-1 break-all">${currentPage.file}</span>
+           </div>`
+        : `<img src="${currentPage.file}" alt="${safeTitle}"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+             class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
+           <div class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center bg-zinc-900">
+             <span class="text-xs font-bold text-sky-300 uppercase tracking-wider">Add File</span>
+             <span class="text-[10px] text-white/75 mt-1 break-all">${currentPage.file}</span>
+           </div>`;
+
       return `
         <article class="sky-card snap-start shrink-0 w-[86vw] sm:w-[360px] rounded-2xl flex flex-col overflow-hidden border border-white/40">
-          <div onclick="openLightbox('${currentPage.image}', '${safeTitle}')"
+          <div onclick="openLightbox('${safeFile}', '${safeTitle}', '${safeDrive}')"
                class="h-52 bg-zinc-900 relative overflow-hidden cursor-pointer group">
-            <img src="${currentPage.image}" alt="${safeTitle}"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
-            <div class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center bg-zinc-900">
-              <span class="text-xs font-bold text-sky-300 uppercase tracking-wider">Add File</span>
-              <span class="text-[10px] text-white/75 mt-1 break-all">${currentPage.image}</span>
-            </div>
+            ${previewVisual}
             <div class="absolute bottom-2 right-2 bg-[#0f294a]/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-md">
-              Click to Scroll ⤢
+              ${isPdf ? "Open PDF ⤢" : "Click to Scroll ⤢"}
             </div>
           </div>
           ${switcherHtml}
@@ -376,7 +506,7 @@
                 ${p.tags.map(t => `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#0f294a]/30 text-white">${t}</span>`).join("")}
               </div>
             </div>
-            <button onclick="openLightbox('${currentPage.image}', '${safeTitle}')"
+            <button onclick="openLightbox('${safeFile}', '${safeTitle}', '${safeDrive}')"
               class="mt-5 inline-flex items-center text-sm font-extrabold text-[#0f294a] bg-white/95 hover:bg-white px-3.5 py-2 rounded-lg transition w-fit">
               Preview ${currentPage.label} ⤢
             </button>
@@ -388,6 +518,7 @@
     function renderTracks() {
       document.getElementById("sitesTrack").innerHTML = siteProjects.map(buildCardHtml).join("");
       document.getElementById("workflowsTrack").innerHTML = workflowProjects.map(buildCardHtml).join("");
+      document.getElementById("certsTrack").innerHTML = certProjects.map(buildCardHtml).join("");
     }
 
     window.addEventListener("scroll", () => {
