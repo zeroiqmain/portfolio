@@ -50,24 +50,34 @@
       }
     }
 
-    /* Post-H1 hero elements */
+    /* Blur-reveal animation for paragraph below H1 */
+    .blur-para {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(10px);
+      animation: unblurPara 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: 0.75s;
+    }
+    @keyframes unblurPara {
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+    }
+
+    /* Post-H1/paragraph hero elements */
     .hero-after-h1 {
       opacity: 0;
       transform: translateY(14px);
       animation: heroSettle 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      animation-delay: var(--after-delay, 0.95s);
+      animation-delay: var(--after-delay, 1.35s);
     }
     @keyframes heroSettle {
       to {
         opacity: 1;
         transform: translateY(0);
       }
-    }
-
-    /* Static bottom fade mask on portrait (no blob cutout) */
-    .photo-fade-bottom {
-      -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
     }
 
     .reveal {
@@ -93,7 +103,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .blur-word, .hero-after-h1 {
+      .blur-word, .blur-para, .hero-after-h1 {
         animation: none;
         opacity: 1;
         filter: none;
@@ -128,7 +138,7 @@
   <!-- Hero -->
   <section class="max-w-6xl mx-auto px-6 pt-16 pb-10 grid lg:grid-cols-12 gap-10 items-center">
     <div class="lg:col-span-8">
-      <div class="hero-after-h1 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/25 border border-[#0284c7]/30 text-[#0f294a] text-xs font-bold mb-5" style="--after-delay: 0.9s;">
+      <div class="hero-after-h1 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/25 border border-[#0284c7]/30 text-[#0f294a] text-xs font-bold mb-5" style="--after-delay: 1.25s;">
         Digital Marketing &amp; Growth • CRM &amp; Marketing Ops
       </div>
 
@@ -138,11 +148,11 @@
         <span class="blur-word" style="animation-delay: 0.45s;">Danish.</span>
       </h1>
 
-      <p class="hero-after-h1 mt-5 text-base sm:text-lg text-[#0f294a]/85 max-w-2xl leading-relaxed font-medium" style="--after-delay: 1.05s;">
+      <p class="blur-para mt-5 text-base sm:text-lg text-[#0f294a]/85 max-w-2xl leading-relaxed font-medium">
         I help brands, media platforms, and campaigns grow across SEO, content, social, email, and web design—backed by hands-on CRM and automation systems (including GoHighLevel) to keep onboarding and follow-ups sharp.
       </p>
 
-      <div class="hero-after-h1 mt-8 flex flex-wrap gap-4" style="--after-delay: 1.2s;">
+      <div class="hero-after-h1 mt-8 flex flex-wrap gap-4" style="--after-delay: 1.5s;">
         <a href="#sites" class="bg-[#0f294a] text-white font-bold px-6 py-3 rounded-lg hover:bg-[#0284c7] transition">
           Browse Sites
         </a>
@@ -152,18 +162,14 @@
       </div>
     </div>
 
-    <!-- Rectangular Photo with Static Bottom Fade (No Cutout) -->
-    <div class="lg:col-span-4 flex justify-center hero-after-h1" style="--after-delay: 1.0s;">
+    <!-- Clean Background-Removed Headshot -->
+    <div class="lg:col-span-4 flex justify-center hero-after-h1" style="--after-delay: 1.35s;">
       <div class="relative w-64 sm:w-72">
-        <div class="relative w-full aspect-[4/5] overflow-hidden photo-fade-bottom">
-          <img
-            src="images/Me.jpeg"
-            alt="Danish Javed"
-            onerror="if (this.dataset.fallback !== '1') { this.dataset.fallback='1'; this.src='images/me-cutout.png'; }"
-            class="w-full h-full object-cover object-top"
-          />
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#d4d4d8] to-transparent"></div>
-        </div>
+        <img
+          src="images/me-cutout.png"
+          alt="Danish Javed"
+          class="w-full h-auto object-contain select-none"
+        />
       </div>
     </div>
   </section>
@@ -280,20 +286,6 @@
   <script>
     const siteProjects = [
       {
-        id: "ben-west",
-        title: "Ben West for Oregon — GHL Site",
-        category: "Campaign Sites",
-        description: "Multi-page campaign build covering messaging, endorsements, press, and volunteer capture.",
-        tags: ["Campaigns", "Multi-Page", "Lead Capture"],
-        pages: [
-          { label: "Home", file: "images/ben-west/screencapture-candidate-op1776-home-page-2026-11-30-21_15_03.png", drive: "https://drive.google.com/file/d/1f4XdFbXHHW9IM49OKf9RRvYDqx8jJgFj/view?usp=drivesdk" },
-          { label: "Mobile", file: "images/ben-west/screencapture-candidate-op1776-2026-11-30-21_35_13.png", drive: "https://drive.google.com/file/d/1MDiQNI9yrTv_uoV8N9xS9zGDPaqsKrPR/view?usp=drivesdk" },
-          { label: "About", file: "images/ben-west/screencapture-candidate-op1776-about-2026-11-30-21_16_25.png", drive: "https://drive.google.com/file/d/16yckk0kI3i8IG5IXeeqh3ZYjT1R2K40p/view?usp=drivesdk" },
-          { label: "Press", file: "images/ben-west/screencapture-candidate-op1776-press-2026-11-30-21_17_47.png", drive: "https://drive.google.com/file/d/1Cz_XTZaDimbYHVDfT7gjeMBUO93T5Z8Q/view?usp=drivesdk" },
-          { label: "Volunteer", file: "images/ben-west/screencapture-candidate-op1776-volunteer-sign-up-2026-11-30-21_17_01.png", drive: "https://drive.google.com/file/d/1JwXXNEIdoFI7M9YUBd_FnuxmnqR-ZzIj/view?usp=drivesdk" }
-        ]
-      },
-      {
         id: "op-1776",
         title: "Operation 1776 — Platform Site",
         category: "Web & Systems",
@@ -309,6 +301,20 @@
         ]
       },
       {
+        id: "ben-west",
+        title: "Ben West for Oregon — GHL Site",
+        category: "Campaign Sites",
+        description: "Multi-page campaign build covering messaging, endorsements, press, and volunteer capture.",
+        tags: ["Campaigns", "Multi-Page", "Lead Capture"],
+        pages: [
+          { label: "Home", file: "images/ben-west/screencapture-candidate-op1776-home-page-2026-11-30-21_15_03.png", drive: "https://drive.google.com/file/d/1f4XdFbXHHW9IM49OKf9RRvYDqx8jJgFj/view?usp=drivesdk" },
+          { label: "Mobile", file: "images/ben-west/screencapture-candidate-op1776-2026-11-30-21_35_13.png", drive: "https://drive.google.com/file/d/1MDiQNI9yrTv_uoV8N9xS9zGDPaqsKrPR/view?usp=drivesdk" },
+          { label: "About", file: "images/ben-west/screencapture-candidate-op1776-about-2026-11-30-21_16_25.png", drive: "https://drive.google.com/file/d/16yckk0kI3i8IG5IXeeqh3ZYjT1R2K40p/view?usp=drivesdk" },
+          { label: "Press", file: "images/ben-west/screencapture-candidate-op1776-press-2026-11-30-21_17_47.png", drive: "https://drive.google.com/file/d/1Cz_XTZaDimbYHVDfT7gjeMBUO93T5Z8Q/view?usp=drivesdk" },
+          { label: "Volunteer", file: "images/ben-west/screencapture-candidate-op1776-volunteer-sign-up-2026-11-30-21_17_01.png", drive: "https://drive.google.com/file/d/1JwXXNEIdoFI7M9YUBd_FnuxmnqR-ZzIj/view?usp=drivesdk" }
+        ]
+      },
+      {
         id: "pdx-real",
         title: "PDX Real Media",
         category: "Web & Lead Capture",
@@ -317,8 +323,8 @@
         pages: [
           { label: "Home", file: "images/websites/PDX Real/screencapture-link-op1776-preview-ODYzVB0vV0isIxdyY0Ob-2026-11-30-21_29_15.png", drive: "https://drive.google.com/file/d/1NGsKAgtvqUKjJjM2tyr4pluOjgr5z-iW/view?usp=drivesdk" },
           { label: "Mobile", file: "images/websites/PDX Real/screencapture-sites-leadconnectorhq-preview-ODYzVB0vV0isIxdyY0Ob-2026-11-30-21_32_03.png", drive: "https://drive.google.com/file/d/1MmkxdwXIc48Pkg9jyBiBbXhLAgoQDntr/view?usp=drivesdk" },
-          { label: "Contact", file: "images/websites/PDX Real/screencapture-sites-leadconnectorhq-preview-s3yKGBYWrCqpdUVqDOI4-2026-11-30-21_32_32.png", drive: "https://drive.google.com/file/d/1VjjuT_7jhv2A4ANWIEEIyWrucvpy2wKZ/view?usp=drivesdk" },
-          { label: "Contact (Mobile)", file: "images/websites/PDX Real/screencapture-link-op1776-preview-s3yKGBYWrCqpdUVqDOI4-2026-11-30-21_30_12.png", drive: "https://drive.google.com/file/d/1q_qah7GCaCyu66LGLl1-GBjEq24Vxai5/view?usp=drivesdk" }
+          { label: "Contact (Mobile)", file: "images/websites/PDX Real/screencapture-link-op1776-preview-s3yKGBYWrCqpdUVqDOI4-2026-11-30-21_30_12.png", drive: "https://drive.google.com/file/d/1q_qah7GCaCyu66LGLl1-GBjEq24Vxai5/view?usp=drivesdk" },
+          { label: "Contact", file: "images/websites/PDX Real/screencapture-sites-leadconnectorhq-preview-s3yKGBYWrCqpdUVqDOI4-2026-11-30-21_32_32.png", drive: "https://drive.google.com/file/d/1VjjuT_7jhv2A4ANWIEEIyWrucvpy2wKZ/view?usp=drivesdk" }
         ]
       },
       {
@@ -340,8 +346,8 @@
         description: "Idaho gubernatorial campaign site featuring a segmented volunteer signup portal (region guide, voter registration, availability) and a multi-format endorsement submission page.",
         tags: ["Campaigns", "Forms & Funnels", "Web Design"],
         pages: [
-          { label: "Volunteer", file: "images/websites/Mark Fitzpatrick for Idaho/screencapture-volunteer-markfitzidaho-signup-page-2026-11-30-21_35_48.png", drive: "https://drive.google.com/file/d/1f6vgktebdAgy4WKUykMSQO_c7B3unlJD/view?usp=drivesdk" },
           { label: "Mobile", file: "images/websites/Mark Fitzpatrick for Idaho/screencapture-volunteer-markfitzidaho-signup-page-2026-11-30-21_20_51.png", drive: "https://drive.google.com/file/d/1yZkVsDPS99um7GDqa2HIZ64X7ufqv6_x/view?usp=drivesdk" },
+          { label: "Volunteer", file: "images/websites/Mark Fitzpatrick for Idaho/screencapture-volunteer-markfitzidaho-signup-page-2026-11-30-21_35_48.png", drive: "https://drive.google.com/file/d/1f6vgktebdAgy4WKUykMSQO_c7B3unlJD/view?usp=drivesdk" },
           { label: "Endorsements", file: "images/websites/Mark Fitzpatrick for Idaho/screencapture-endorse-markfitzidaho-upload-271622-2026-11-30-21_22_44.png", drive: "https://drive.google.com/file/d/1dMJcgd21kKwSf_PB3wWPZIUVCpv3HcAs/view?usp=drivesdk" }
         ]
       },
@@ -439,10 +445,10 @@
         description: "Certified Admin badge plus Extendly Academy certification levels 1–3.",
         tags: ["Admin", "Extendly L1–L3"],
         pages: [
-          { label: "Admin Badge", file: "certs/Ghl/Admin Badge.png", drive: "https://drive.google.com/file/d/1vtsKXJ6RRIJrxJoaNNt5h1ytjuTrBig9/view?usp=drivesdk" },
-          { label: "Extendly L3", file: "certs/Ghl/Extendly L3.png", drive: "https://drive.google.com/file/d/1xLUYnt1W_z-pqr45XMH940rhrlHJ53bB/view?usp=drivesdk" },
-          { label: "Extendly L2", file: "certs/Ghl/Extendly L2.png", drive: "https://drive.google.com/file/d/1IJeRN1Q0a2XEL9PEX9Kdozb9ztc972J4/view?usp=drivesdk" },
-          { label: "Extendly L1", file: "certs/Ghl/Extendly L1.png", drive: "https://drive.google.com/file/d/1wYMErE7s_T5fNGzPxij3-yfR3a0KWX1w/view?usp=drivesdk" }
+          { label: "Admin Badge", file: "certs/ghl/Admin Badge.png", drive: "https://drive.google.com/file/d/1vtsKXJ6RRIJrxJoaNNt5h1ytjuTrBig9/view?usp=drivesdk" },
+          { label: "Extendly L3", file: "certs/ghl/Extendly L3.png", drive: "https://drive.google.com/file/d/1xLUYnt1W_z-pqr45XMH940rhrlHJ53bB/view?usp=drivesdk" },
+          { label: "Extendly L2", file: "certs/ghl/Extendly L2.png", drive: "https://drive.google.com/file/d/1IJeRN1Q0a2XEL9PEX9Kdozb9ztc972J4/view?usp=drivesdk" },
+          { label: "Extendly L1", file: "certs/ghl/Extendly L1.png", drive: "https://drive.google.com/file/d/1wYMErE7s_T5fNGzPxij3-yfR3a0KWX1w/view?usp=drivesdk" }
         ]
       },
       {
@@ -452,12 +458,12 @@
         description: "Completed HubSpot Academy training courses across Email Marketing, SEO, Social Media, Digital Marketing, and Sales Hub.",
         tags: ["Email", "SEO I & II", "Sales Hub"],
         pages: [
-          { label: "Email Mktg", file: "certs/Hubspot/Email Marketing.png", drive: "https://drive.google.com/file/d/11W3Na8WbNQVDkHITpn445WSNO5yNbKsP/view?usp=drivesdk" },
-          { label: "Sales Hub", file: "certs/Hubspot/Sales Hub Software.png", drive: "https://drive.google.com/file/d/1yccHgWHYyL64NCRQ513HbJAqoiBz8o5s/view?usp=drivesdk" },
-          { label: "Digital Mktg", file: "certs/Hubspot/Digital Marketing.png", drive: "https://drive.google.com/file/d/1FVau_cvv5hPkoqYMf0zn4P_9xn3XNDao/view?usp=drivesdk" },
-          { label: "SEO II", file: "certs/Hubspot/SEO II.png", drive: "https://drive.google.com/file/d/1KBgNg_6lQ8a2qeWUXtq0FjgmGy0WYDJj/view?usp=drivesdk" },
-          { label: "SEO I", file: "certs/Hubspot/SEO I.png", drive: "https://drive.google.com/file/d/1-P45ZdN4OfgGEKXwkEFAlhj2n4kfkcj5/view?usp=drivesdk" },
-          { label: "Social II", file: "certs/Hubspot/Social Media Marketing II.png", drive: "https://drive.google.com/file/d/1M_9640f42My3UluS_X7GWHWHq6HC_GZG/view?usp=drivesdk" }
+          { label: "Email Mktg", file: "certs/hubspot/Email Marketing.png", drive: "https://drive.google.com/file/d/11W3Na8WbNQVDkHITpn445WSNO5yNbKsP/view?usp=drivesdk" },
+          { label: "Sales Hub", file: "certs/hubspot/Sales Hub Software.png", drive: "https://drive.google.com/file/d/1yccHgWHYyL64NCRQ513HbJAqoiBz8o5s/view?usp=drivesdk" },
+          { label: "Digital Mktg", file: "certs/hubspot/Digital Marketing.png", drive: "https://drive.google.com/file/d/1FVau_cvv5hPkoqYMf0zn4P_9xn3XNDao/view?usp=drivesdk" },
+          { label: "SEO II", file: "certs/hubspot/SEO II.png", drive: "https://drive.google.com/file/d/1KBgNg_6lQ8a2qeWUXtq0FjgmGy0WYDJj/view?usp=drivesdk" },
+          { label: "SEO I", file: "certs/hubspot/SEO I.png", drive: "https://drive.google.com/file/d/1-P45ZdN4OfgGEKXwkEFAlhj2n4kfkcj5/view?usp=drivesdk" },
+          { label: "Social II", file: "certs/hubspot/Social Media Marketing II.png", drive: "https://drive.google.com/file/d/1M_9640f42My3UluS_X7GWHWHq6HC_GZG/view?usp=drivesdk" }
         ]
       },
       {
@@ -467,15 +473,15 @@
         description: "Certifications covering AI-powered performance & shopping ads, search, display, video, creative, measurement, and offline sales.",
         tags: ["Search", "Display", "Video", "AI Ads"],
         pages: [
-          { label: "Perf Ads", file: "certs/Google/AI Powered Performance Ads Certification.png", drive: "https://drive.google.com/file/d/18J6FCqZQwRtKLb54PFKT-FI8wC9sUDNO/view?usp=drivesdk" },
-          { label: "Shopping", file: "certs/Google/AI Powered Shopping Ads Certification.png", drive: "https://drive.google.com/file/d/1TdtzrbkU_SnX4S8YISVbvTCfRbWPVwI6/view?usp=drivesdk" },
-          { label: "Search", file: "certs/Google/Search Certification.png", drive: "https://drive.google.com/file/d/1cOFj9Pqr6XUIBscqsj-YAnSMsQu47eFH/view?usp=drivesdk" },
-          { label: "Display PDF", file: "certs/Google/Display Professional Certification.pdf", drive: "https://drive.google.com/file/d/1i07ib7gqAnvRe2ZmJssDkv1HC6OwaULT/view?usp=drivesdk" },
-          { label: "Video PDF", file: "certs/Google/Video Professional Certification.pdf", drive: "https://drive.google.com/file/d/1vzkdI9snfiZ4cgxmMuux3OUfa4-tSsUH/view?usp=drivesdk" },
-          { label: "Measurement", file: "certs/Google/Measurement Certification.png", drive: "https://drive.google.com/file/d/1-ZHpkwI90Dv_tFeipqVFs50zuPJnhi3t/view?usp=drivesdk" },
-          { label: "Creative", file: "certs/Google/Creative Certification.png", drive: "https://drive.google.com/file/d/14-StPKqcmZgMY-svLWpHOuy3VICbafWs/view?usp=drivesdk" },
-          { label: "Offline Sales", file: "certs/Google/Grow Offline Sales Certification.png", drive: "https://drive.google.com/file/d/1o_NHw-gJzhtgqSwfftLlgKZ8-6DOEOGd/view?usp=drivesdk" },
-          { label: "Video PNG", file: "certs/Google/Video Certification.png", drive: "https://drive.google.com/file/d/1JuEimld6VdpeJBa5lOAgeW2fb3lumd7r/view?usp=drivesdk" }
+          { label: "Perf Ads", file: "certs/google/AI Powered Performance Ads Certification.png", drive: "https://drive.google.com/file/d/18J6FCqZQwRtKLb54PFKT-FI8wC9sUDNO/view?usp=drivesdk" },
+          { label: "Shopping", file: "certs/google/AI Powered Shopping Ads Certification.png", drive: "https://drive.google.com/file/d/1TdtzrbkU_SnX4S8YISVbvTCfRbWPVwI6/view?usp=drivesdk" },
+          { label: "Search", file: "certs/google/Search Certification.png", drive: "https://drive.google.com/file/d/1cOFj9Pqr6XUIBscqsj-YAnSMsQu47eFH/view?usp=drivesdk" },
+          { label: "Display PDF", file: "certs/google/Display Professional Certification.pdf", drive: "https://drive.google.com/file/d/1i07ib7gqAnvRe2ZmJssDkv1HC6OwaULT/view?usp=drivesdk" },
+          { label: "Video PDF", file: "certs/google/Video Professional Certification.pdf", drive: "https://drive.google.com/file/d/1vzkdI9snfiZ4cgxmMuux3OUfa4-tSsUH/view?usp=drivesdk" },
+          { label: "Measurement", file: "certs/google/Measurement Certification.png", drive: "https://drive.google.com/file/d/1-ZHpkwI90Dv_tFeipqVFs50zuPJnhi3t/view?usp=drivesdk" },
+          { label: "Creative", file: "certs/google/Creative Certification.png", drive: "https://drive.google.com/file/d/14-StPKqcmZgMY-svLWpHOuy3VICbafWs/view?usp=drivesdk" },
+          { label: "Offline Sales", file: "certs/google/Grow Offline Sales Certification.png", drive: "https://drive.google.com/file/d/1o_NHw-gJzhtgqSwfftLlgKZ8-6DOEOGd/view?usp=drivesdk" },
+          { label: "Video PNG", file: "certs/google/Video Certification.png", drive: "https://drive.google.com/file/d/1JuEimld6VdpeJBa5lOAgeW2fb3lumd7r/view?usp=drivesdk" }
         ]
       },
       {
@@ -485,14 +491,14 @@
         description: "7-course Google Digital Marketing & E-commerce Professional Certificate plus SEO and Project Management credentials.",
         tags: ["E-Commerce", "SEO", "Project Mgmt"],
         pages: [
-          { label: "Prof Cert PDF", file: "certs/Coursera/Google Digital Marketing & E-commerce.pdf", drive: "https://drive.google.com/file/d/1PMeV3oG5WT3wb336CjHxU93FBYWHsT-a/view?usp=drivesdk" },
-          { label: "Cert PNG", file: "certs/Coursera/Digital Marketing & Ecommerce Certificate.png", drive: "https://drive.google.com/file/d/1rSKSD3fJFdj6e4nYEcW6nYTbjwXimZwC/view?usp=drivesdk" },
-          { label: "SEO Fund.", file: "certs/Coursera/Google SEO Fundamentals.pdf", drive: "https://drive.google.com/file/d/1_co3UTFBp5o0Gih7q057XnQrRNhDSPbb/view?usp=drivesdk" },
-          { label: "Intro SEO", file: "certs/Coursera/Introduction to Google SEO Certificate.pdf", drive: "https://drive.google.com/file/d/1CMcOedH6Tz3hVqwCHD17gPRY_4nScTEQ/view?usp=drivesdk" },
-          { label: "Project Mgmt", file: "certs/Coursera/Foundations of Project Management.pdf", drive: "https://drive.google.com/file/d/1LeA8RsjMNhtgsPand-v0wXcTOa_JCaCB/view?usp=drivesdk" },
-          { label: "Analytics", file: "certs/Coursera/Marketing Analytics and Measurement.pdf", drive: "https://drive.google.com/file/d/1-5A-HswaXwqPF0oQLEmy5H3dAb1PewEZ/view?usp=drivesdk" },
-          { label: "Stores", file: "certs/Coursera/Build, Launch, and Manage E- commerce Stores.pdf", drive: "https://drive.google.com/file/d/1LZ9-cPqHIXVoFSRbpNQI5buYUm1OTS99/view?usp=drivesdk" },
-          { label: "Loyalty", file: "certs/Coursera/Develop Customer Loyalty Online.pdf", drive: "https://drive.google.com/file/d/1jbOxycO-fH_bJzzBSw_RzGWeFEpaahci/view?usp=drivesdk" }
+          { label: "Prof Cert PDF", file: "certs/coursera/Google Digital Marketing & E-commerce.pdf", drive: "https://drive.google.com/file/d/1PMeV3oG5WT3wb336CjHxU93FBYWHsT-a/view?usp=drivesdk" },
+          { label: "Cert PNG", file: "certs/coursera/Digital Marketing & Ecommerce Certificate.png", drive: "https://drive.google.com/file/d/1rSKSD3fJFdj6e4nYEcW6nYTbjwXimZwC/view?usp=drivesdk" },
+          { label: "SEO Fund.", file: "certs/coursera/Google SEO Fundamentals.pdf", drive: "https://drive.google.com/file/d/1_co3UTFBp5o0Gih7q057XnQrRNhDSPbb/view?usp=drivesdk" },
+          { label: "Intro SEO", file: "certs/coursera/Introduction to Google SEO Certificate.pdf", drive: "https://drive.google.com/file/d/1CMcOedH6Tz3hVqwCHD17gPRY_4nScTEQ/view?usp=drivesdk" },
+          { label: "Project Mgmt", file: "certs/coursera/Foundations of Project Management.pdf", drive: "https://drive.google.com/file/d/1LeA8RsjMNhtgsPand-v0wXcTOa_JCaCB/view?usp=drivesdk" },
+          { label: "Analytics", file: "certs/coursera/Marketing Analytics and Measurement.pdf", drive: "https://drive.google.com/file/d/1-5A-HswaXwqPF0oQLEmy5H3dAb1PewEZ/view?usp=drivesdk" },
+          { label: "Stores", file: "certs/coursera/Build, Launch, and Manage E- commerce Stores.pdf", drive: "https://drive.google.com/file/d/1LZ9-cPqHIXVoFSRbpNQI5buYUm1OTS99/view?usp=drivesdk" },
+          { label: "Loyalty", file: "certs/coursera/Develop Customer Loyalty Online.pdf", drive: "https://drive.google.com/file/d/1jbOxycO-fH_bJzzBSw_RzGWeFEpaahci/view?usp=drivesdk" }
         ]
       },
       {
@@ -502,10 +508,10 @@
         description: "Lead generation, SEO growth, cold email deliverability, and ClickUp workspace foundations.",
         tags: ["Semrush", "Woodpecker", "ClickUp"],
         pages: [
-          { label: "Semrush SEO", file: "certs/Semrush/How to Boost Lead Generation with SEO.pdf", drive: "https://drive.google.com/file/d/1oyXKITjNUJNEAQBWDr1KhjGnX2OskTVc/view?usp=drivesdk" },
-          { label: "Lead Gen", file: "certs/Semrush/Lead Generation Accelerator.pdf", drive: "https://drive.google.com/file/d/1kQKh2rsFe19isoF4Jnn9io7g1hXJk5Uu/view?usp=drivesdk" },
-          { label: "Woodpecker", file: "certs/Woodpecker/Cold Email Course.jpeg", drive: "https://drive.google.com/file/d/1rw-UeTiX6gKGdlkhYMbYSXFkkWJfLCPb/view?usp=drivesdk" },
-          { label: "ClickUp", file: "certs/Clickup/Ckickup Novice.pdf", drive: "https://drive.google.com/file/d/1l3dU_dImU1pbvPGGzLaLwZ9XAYQMVF5P/view?usp=drivesdk" }
+          { label: "Semrush SEO", file: "certs/semrush/How to Boost Lead Generation with SEO.pdf", drive: "https://drive.google.com/file/d/1oyXKITjNUJNEAQBWDr1KhjGnX2OskTVc/view?usp=drivesdk" },
+          { label: "Lead Gen", file: "certs/semrush/Lead Generation Accelerator.pdf", drive: "https://drive.google.com/file/d/1kQKh2rsFe19isoF4Jnn9io7g1hXJk5Uu/view?usp=drivesdk" },
+          { label: "Woodpecker", file: "certs/woodpecker/Cold Email Course.jpeg", drive: "https://drive.google.com/file/d/1rw-UeTiX6gKGdlkhYMbYSXFkkWJfLCPb/view?usp=drivesdk" },
+          { label: "ClickUp", file: "certs/clickup/Ckickup Novice.pdf", drive: "https://drive.google.com/file/d/1l3dU_dImU1pbvPGGzLaLwZ9XAYQMVF5P/view?usp=drivesdk" }
         ]
       }
     ];
@@ -513,7 +519,7 @@
     const pageIndexState = {};
     [...siteProjects, ...workflowProjects, ...certProjects].forEach(p => { pageIndexState[p.id] = 0; });
 
-    let activeSiteIdx = Math.max(0, siteProjects.findIndex(p => p.id === "op-1776"));
+    let activeSiteIdx = 0; // op-1776 is #1
 
     const lightboxEl = document.getElementById("lightbox");
     const lightboxBody = document.getElementById("lightboxBody");
@@ -550,13 +556,29 @@
       const isPdf = file.toLowerCase().endsWith(".pdf");
       lightboxTitle.textContent = title;
       lightboxSub.textContent = isPdf
-        ? "PDF preview — use the Drive button if your browser blocks local PDF embeds"
+        ? "PDF credential — use Open in Drive if your browser blocks embedded PDFs"
         : "Scroll inside the frame to view the full screenshot at true proportions";
       lightboxDriveLink.href = driveUrl || "#";
 
-      lightboxBody.innerHTML = isPdf
-        ? `<iframe src="${file}" title="${title}" class="w-full h-[72vh] rounded-lg bg-white border-0"></iframe>`
-        : `<img src="${file}" alt="${title}" class="block w-full h-auto object-contain mx-auto rounded-lg" />`;
+      if (isPdf) {
+        lightboxBody.innerHTML = `
+          <div class="rounded-xl bg-zinc-100 text-[#0f294a] p-5 mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">PDF Document</div>
+              <div class="text-sm font-bold mt-0.5">${file}</div>
+            </div>
+            ${driveUrl ? `<a href="${driveUrl}" target="_blank" rel="noreferrer" class="text-xs font-extrabold px-4 py-2 rounded-lg bg-[#0f294a] text-white hover:bg-[#0284c7] transition">Open Original in Drive ↗</a>` : ""}
+          </div>
+          <object data="${file}" type="application/pdf" class="w-full h-[65vh] rounded-lg bg-white">
+            <div class="p-8 text-center text-white space-y-3">
+              <p class="text-sm font-semibold">Inline PDF preview isn't supported in this browser.</p>
+              ${driveUrl ? `<a href="${driveUrl}" target="_blank" rel="noreferrer" class="inline-block text-xs font-extrabold px-4 py-2 rounded-lg bg-sky-400 text-[#0f294a]">Open PDF in Drive ↗</a>` : ""}
+            </div>
+          </object>
+        `;
+      } else {
+        lightboxBody.innerHTML = `<img src="${file}" alt="${title}" class="block w-full h-auto object-contain mx-auto rounded-lg" />`;
+      }
 
       lightboxEl.classList.remove("hidden");
       document.body.style.overflow = "hidden";
@@ -717,14 +739,22 @@
             </div>
 
             <div onclick="openLightbox('${fileEsc}', '${titleEsc}', '${driveEsc}')"
-              class="h-72 sm:h-80 bg-zinc-900 p-4 flex items-center justify-center cursor-pointer group">
+              class="h-72 sm:h-80 bg-zinc-200 p-4 flex items-center justify-center cursor-pointer group relative">
               ${isPdf
-                ? `<div class="text-center text-white space-y-2">
-                     <span class="inline-block text-xs font-extrabold uppercase px-2.5 py-1 rounded bg-sky-400/20 text-sky-300 border border-sky-400/40">PDF Certificate</span>
-                     <div class="text-lg font-extrabold">${pg.label}</div>
-                     <div class="text-xs text-white/70">Click to open in viewer or Drive</div>
+                ? `<div class="w-full h-full rounded-xl bg-white border border-zinc-300 flex flex-col items-center justify-center p-6 text-center shadow-inner">
+                     <span class="inline-block text-[11px] font-extrabold uppercase px-3 py-1 rounded-full bg-sky-100 text-[#0284c7] border border-sky-300">PDF Certificate</span>
+                     <div class="text-lg font-extrabold text-[#0f294a] mt-3">${pg.label}</div>
+                     <div class="text-xs text-[#0f294a]/70 mt-1 max-w-xs break-all">${pg.file}</div>
+                     <span class="mt-4 text-xs font-bold text-[#0284c7] group-hover:underline">Click to view or open in Drive ↗</span>
                    </div>`
-                : `<img src="${pg.file}" alt="${c.title} — ${pg.label}" class="max-h-full max-w-full object-contain rounded-lg group-hover:scale-[1.02] transition" />`
+                : `<img src="${pg.file}" alt="${c.title} — ${pg.label}"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                     class="max-h-full max-w-full object-contain rounded-lg group-hover:scale-[1.02] transition" />
+                   <div class="hidden w-full h-full rounded-xl bg-white border border-zinc-300 flex-col items-center justify-center p-6 text-center">
+                     <span class="text-xs font-extrabold uppercase text-[#0284c7]">File Not Found</span>
+                     <span class="text-xs text-[#0f294a] font-semibold mt-1 break-all">${pg.file}</span>
+                     ${pg.drive ? `<a href="${pg.drive}" onclick="event.stopPropagation()" target="_blank" rel="noreferrer" class="mt-3 text-xs font-bold text-[#0f294a] underline">Open in Drive ↗</a>` : ""}
+                   </div>`
               }
             </div>
 
