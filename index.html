@@ -147,15 +147,15 @@
       border-radius: 0 0 6px 6px;
     }
 
-    /* Standalone iPhone Frame (true ~19.5:9 proportions) */
+    /* Standalone iPhone Frame (matched to PNG silhouette) */
     .iphone-frame {
-      width: 272px;
+      width: 300px;
       max-width: 100%;
-      aspect-ratio: 9 / 19.5;
+      aspect-ratio: 9 / 17.6;
       background: #ffffff;
-      border: 8px solid #18181b;
+      border: 7px solid #18181b;
       outline: 2px solid #cbd5e1;
-      border-radius: 42px;
+      border-radius: 36px;
       position: relative;
       overflow: hidden;
       box-shadow: 0 22px 44px -16px rgba(15, 41, 74, 0.4);
@@ -165,13 +165,12 @@
       top: 10px;
       left: 50%;
       transform: translateX(-50%);
-      width: 72px;
-      height: 18px;
+      width: 68px;
+      height: 17px;
       background: #09090b;
       border-radius: 9999px;
       z-index: 20;
     }
-
 
     @media (prefers-reduced-motion: reduce) {
       .blur-word, .blur-para, .hero-after-h1 {
