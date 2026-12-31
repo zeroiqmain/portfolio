@@ -18,22 +18,6 @@
       color: var(--ink-deep-blue);
     }
 
-    .scroll-track {
-      scrollbar-width: thin;
-      scrollbar-color: #0f294a rgba(255, 255, 255, 0.55);
-    }
-    .scroll-track::-webkit-scrollbar { height: 10px; }
-    .scroll-track::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.55);
-      border-radius: 9999px;
-    }
-    .scroll-track::-webkit-scrollbar-thumb {
-      background: #0f294a;
-      border-radius: 9999px;
-      border: 2px solid rgba(255, 255, 255, 0.55);
-    }
-    .scroll-track::-webkit-scrollbar-thumb:hover { background: #0284c7; }
-
     /* Word-by-word unblur animation for main H1 */
     .blur-word {
       display: inline-block;
@@ -102,6 +86,91 @@
       box-shadow: 0 18px 32px -12px rgba(15, 41, 74, 0.28);
     }
 
+    /* MacBook Frame */
+    .macbook-stage {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .macbook-stage.is-foreground {
+      transform: scale(1.015);
+      box-shadow: 0 30px 70px -18px rgba(15, 41, 74, 0.55);
+    }
+    .macbook-lid {
+      background: #09090b;
+      border: 3px solid #cbd5e1;
+      border-bottom-width: 10px;
+      border-radius: 20px 20px 6px 6px;
+      padding: 18px 18px 14px;
+      position: relative;
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.55);
+    }
+    .macbook-notch {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 16px;
+      background: #09090b;
+      border-radius: 0 0 10px 10px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .macbook-notch::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #1e293b;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+    .macbook-base {
+      height: 16px;
+      margin: 0 -18px;
+      background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 65%, #64748b 100%);
+      border-radius: 0 0 14px 14px;
+      position: relative;
+      box-shadow: 0 10px 24px -8px rgba(15, 41, 74, 0.45);
+    }
+    .macbook-base::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 6px;
+      background: #cbd5e1;
+      border-radius: 0 0 6px 6px;
+    }
+
+    /* iPhone Frame */
+    .iphone-frame {
+      width: 270px;
+      max-width: 100%;
+      aspect-ratio: 9 / 19.2;
+      background: #ffffff;
+      border: 8px solid #18181b;
+      outline: 2px solid #cbd5e1;
+      border-radius: 40px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 50px -15px rgba(15, 41, 74, 0.45);
+    }
+    .iphone-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78px;
+      height: 20px;
+      background: #09090b;
+      border-radius: 9999px;
+      z-index: 20;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .blur-word, .blur-para, .hero-after-h1 {
         animation: none;
@@ -135,9 +204,9 @@
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="max-w-6xl mx-auto px-6 pt-16 pb-10 grid lg:grid-cols-12 gap-10 items-center">
-    <div class="lg:col-span-8">
+  <!-- Hero (Text Only) -->
+  <section class="max-w-6xl mx-auto px-6 pt-16 pb-10">
+    <div class="max-w-4xl">
       <div class="hero-after-h1 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/25 border border-[#0284c7]/30 text-[#0f294a] text-xs font-bold mb-5" style="--after-delay: 1.25s;">
         Digital Marketing &amp; Growth • CRM &amp; Marketing Ops
       </div>
@@ -159,17 +228,6 @@
         <a href="#certifications" class="border-2 border-[#0f294a] text-[#0f294a] font-bold px-6 py-3 rounded-lg hover:bg-[#0f294a] hover:text-white transition">
           View 29 Certifications
         </a>
-      </div>
-    </div>
-
-    <!-- Clean Background-Removed Headshot -->
-    <div class="lg:col-span-4 flex justify-center hero-after-h1" style="--after-delay: 1.35s;">
-      <div class="relative w-64 sm:w-72">
-        <img
-          src="images/me-cutout.png"
-          alt="Danish Javed"
-          class="w-full h-auto object-contain select-none"
-        />
       </div>
     </div>
   </section>
@@ -202,7 +260,7 @@
       <div>
         <span class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">Section 01</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f294a]">Websites &amp; Funnels</h2>
-        <p class="text-[#0f294a]/80 text-sm mt-1 font-medium">Use the arrows to cycle sites, switch page tabs, or click the window to open details &amp; scroll every view.</p>
+        <p class="text-[#0f294a]/80 text-sm mt-1 font-medium">Swipe or use arrows to step through screens; click the MacBook frame to bring it forward and open details.</p>
       </div>
       <div class="flex items-center gap-2">
         <span id="siteCounter" class="text-xs font-bold text-[#0f294a]/75 mr-1">1 / 8</span>
@@ -230,7 +288,7 @@
     <div class="mb-6 reveal">
       <span class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">Section 03</span>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f294a]">Certifications &amp; Credentials</h2>
-      <p class="text-[#0f294a]/80 text-sm mt-1 font-medium">Larger issuer stages so credentials are readable at a glance; switch pills inside each panel or expand PDFs.</p>
+      <p class="text-[#0f294a]/80 text-sm mt-1 font-medium">Switch pills inside each panel; PDFs include a direct viewer modal plus a Drive fallback.</p>
     </div>
 
     <div id="certsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 reveal"></div>
@@ -262,7 +320,7 @@
     </div>
   </aside>
 
-  <!-- Lightbox Modal (Supports Images & PDFs) -->
+  <!-- Lightbox Modal (Supports Images & PDFs + Swipe) -->
   <div id="lightbox" class="hidden fixed inset-0 z-50 bg-[#0f294a]/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-zinc-200 border border-sky-400/50 rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between gap-4 px-5 py-3 border-b border-zinc-400/50 bg-zinc-100">
@@ -491,8 +549,8 @@
         description: "7-course Google Digital Marketing & E-commerce Professional Certificate plus SEO and Project Management credentials.",
         tags: ["E-Commerce", "SEO", "Project Mgmt"],
         pages: [
-          { label: "Prof Cert PDF", file: "certs/coursera/Google Digital Marketing & E-commerce.pdf", drive: "https://drive.google.com/file/d/1PMeV3oG5WT3wb336CjHxU93FBYWHsT-a/view?usp=drivesdk" },
           { label: "Cert PNG", file: "certs/coursera/Digital Marketing & Ecommerce Certificate.png", drive: "https://drive.google.com/file/d/1rSKSD3fJFdj6e4nYEcW6nYTbjwXimZwC/view?usp=drivesdk" },
+          { label: "Prof Cert PDF", file: "certs/coursera/Google Digital Marketing & E-commerce.pdf", drive: "https://drive.google.com/file/d/1PMeV3oG5WT3wb336CjHxU93FBYWHsT-a/view?usp=drivesdk" },
           { label: "SEO Fund.", file: "certs/coursera/Google SEO Fundamentals.pdf", drive: "https://drive.google.com/file/d/1_co3UTFBp5o0Gih7q057XnQrRNhDSPbb/view?usp=drivesdk" },
           { label: "Intro SEO", file: "certs/coursera/Introduction to Google SEO Certificate.pdf", drive: "https://drive.google.com/file/d/1CMcOedH6Tz3hVqwCHD17gPRY_4nScTEQ/view?usp=drivesdk" },
           { label: "Project Mgmt", file: "certs/coursera/Foundations of Project Management.pdf", drive: "https://drive.google.com/file/d/1LeA8RsjMNhtgsPand-v0wXcTOa_JCaCB/view?usp=drivesdk" },
@@ -508,9 +566,9 @@
         description: "Lead generation, SEO growth, cold email deliverability, and ClickUp workspace foundations.",
         tags: ["Semrush", "Woodpecker", "ClickUp"],
         pages: [
+          { label: "Woodpecker", file: "certs/woodpecker/Cold Email Course.jpeg", drive: "https://drive.google.com/file/d/1rw-UeTiX6gKGdlkhYMbYSXFkkWJfLCPb/view?usp=drivesdk" },
           { label: "Semrush SEO", file: "certs/semrush/How to Boost Lead Generation with SEO.pdf", drive: "https://drive.google.com/file/d/1oyXKITjNUJNEAQBWDr1KhjGnX2OskTVc/view?usp=drivesdk" },
           { label: "Lead Gen", file: "certs/semrush/Lead Generation Accelerator.pdf", drive: "https://drive.google.com/file/d/1kQKh2rsFe19isoF4Jnn9io7g1hXJk5Uu/view?usp=drivesdk" },
-          { label: "Woodpecker", file: "certs/woodpecker/Cold Email Course.jpeg", drive: "https://drive.google.com/file/d/1rw-UeTiX6gKGdlkhYMbYSXFkkWJfLCPb/view?usp=drivesdk" },
           { label: "ClickUp", file: "certs/clickup/Ckickup Novice.pdf", drive: "https://drive.google.com/file/d/1l3dU_dImU1pbvPGGzLaLwZ9XAYQMVF5P/view?usp=drivesdk" }
         ]
       }
@@ -520,6 +578,7 @@
     [...siteProjects, ...workflowProjects, ...certProjects].forEach(p => { pageIndexState[p.id] = 0; });
 
     let activeSiteIdx = 0; // op-1776 is #1
+    let macbookForeground = false;
 
     const lightboxEl = document.getElementById("lightbox");
     const lightboxBody = document.getElementById("lightboxBody");
@@ -532,8 +591,20 @@
       return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
+    function isMobilePage(label = "") {
+      return /mobile|mob/i.test(label);
+    }
+
     function stepSite(delta) {
       activeSiteIdx = (activeSiteIdx + delta + siteProjects.length) % siteProjects.length;
+      renderSiteSpotlight();
+    }
+
+    function stepSitePage(delta) {
+      const site = siteProjects[activeSiteIdx];
+      if (!site) return;
+      const cur = pageIndexState[site.id] || 0;
+      pageIndexState[site.id] = (cur + delta + site.pages.length) % site.pages.length;
       renderSiteSpotlight();
     }
 
@@ -547,6 +618,12 @@
       renderSiteSpotlight();
     }
 
+    function toggleMacbookForeground() {
+      macbookForeground = !macbookForeground;
+      renderSiteSpotlight();
+      openDetailSidebar(activeSiteIdx);
+    }
+
     function setCertPage(certId, pageIdx) {
       pageIndexState[certId] = pageIdx;
       renderCertsGrid();
@@ -554,30 +631,29 @@
 
     function openLightbox(file, title, driveUrl) {
       const isPdf = file.toLowerCase().endsWith(".pdf");
+      const safeSrc = encodeURI(file);
       lightboxTitle.textContent = title;
       lightboxSub.textContent = isPdf
-        ? "PDF credential — use Open in Drive if your browser blocks embedded PDFs"
-        : "Scroll inside the frame to view the full screenshot at true proportions";
-      lightboxDriveLink.href = driveUrl || "#";
+        ? "PDF credential — if your browser blocks inline PDFs, use Open in Drive"
+        : "Swipe left/right or scroll to inspect";
+      lightboxDriveLink.href = driveUrl || safeSrc;
 
       if (isPdf) {
         lightboxBody.innerHTML = `
           <div class="rounded-xl bg-zinc-100 text-[#0f294a] p-5 mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">PDF Document</div>
-              <div class="text-sm font-bold mt-0.5">${file}</div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">PDF Certificate</div>
+              <div class="text-sm font-bold mt-0.5 break-all">${file}</div>
             </div>
-            ${driveUrl ? `<a href="${driveUrl}" target="_blank" rel="noreferrer" class="text-xs font-extrabold px-4 py-2 rounded-lg bg-[#0f294a] text-white hover:bg-[#0284c7] transition">Open Original in Drive ↗</a>` : ""}
+            <div class="flex items-center gap-2">
+              <a href="${safeSrc}" target="_blank" rel="noreferrer" class="text-xs font-extrabold px-3.5 py-2 rounded-lg border border-[#0f294a] text-[#0f294a] hover:bg-[#0f294a] hover:text-white transition">Direct File ↗</a>
+              ${driveUrl ? `<a href="${driveUrl}" target="_blank" rel="noreferrer" class="text-xs font-extrabold px-3.5 py-2 rounded-lg bg-[#0f294a] text-white hover:bg-[#0284c7] transition">Open in Drive ↗</a>` : ""}
+            </div>
           </div>
-          <object data="${file}" type="application/pdf" class="w-full h-[65vh] rounded-lg bg-white">
-            <div class="p-8 text-center text-white space-y-3">
-              <p class="text-sm font-semibold">Inline PDF preview isn't supported in this browser.</p>
-              ${driveUrl ? `<a href="${driveUrl}" target="_blank" rel="noreferrer" class="inline-block text-xs font-extrabold px-4 py-2 rounded-lg bg-sky-400 text-[#0f294a]">Open PDF in Drive ↗</a>` : ""}
-            </div>
-          </object>
+          <iframe src="${safeSrc}#view=FitH" title="${title}" class="w-full h-[64vh] rounded-lg bg-white border-0"></iframe>
         `;
       } else {
-        lightboxBody.innerHTML = `<img src="${file}" alt="${title}" class="block w-full h-auto object-contain mx-auto rounded-lg" />`;
+        lightboxBody.innerHTML = `<img src="${safeSrc}" alt="${title}" class="block w-full h-auto object-contain mx-auto rounded-lg" />`;
       }
 
       lightboxEl.classList.remove("hidden");
@@ -623,7 +699,7 @@
                 <span>${pg.label}</span>
                 <button onclick="setSitePage('${site.id}', ${i}); openDetailSidebar(${siteIdx});" class="text-sky-300 hover:underline">Focus</button>
               </div>
-              <img src="${pg.file}" alt="${site.title} — ${pg.label}" class="w-full h-auto block" />
+              <img src="${encodeURI(pg.file)}" alt="${site.title} — ${pg.label}" class="w-full h-auto block" />
             </div>
           `).join("")}
         </div>
@@ -649,33 +725,66 @@
       if (!site) return;
       const pageIdx = pageIndexState[site.id] || 0;
       const page = site.pages[pageIdx] || site.pages[0];
+      const mobile = isMobilePage(page.label);
+      const safeSrc = encodeURI(page.file);
       document.getElementById("siteCounter").textContent = `${activeSiteIdx + 1} / ${siteProjects.length}`;
 
-      document.getElementById("siteSpotlight").innerHTML = `
-        <div class="rounded-2xl overflow-hidden border border-zinc-400/70 bg-zinc-900 shadow-xl">
-          <div class="px-5 py-3.5 bg-[#0f294a] text-white flex flex-wrap items-center justify-between gap-3">
-            <h3 class="text-base sm:text-lg font-extrabold tracking-tight">${site.title}</h3>
-            <div class="flex flex-wrap items-center gap-1.5">
-              ${site.pages.map((pg, i) => `
-                <button onclick="setSitePage('${site.id}', ${i})"
-                  class="text-xs font-bold px-3 py-1 rounded-md transition ${i === pageIdx ? 'bg-sky-400 text-[#0f294a]' : 'bg-white/15 text-white hover:bg-white/25'}">
-                  ${pg.label}
-                </button>
-              `).join("")}
-              <button onclick="openDetailSidebar(${activeSiteIdx})"
-                class="ml-2 text-xs font-extrabold px-3 py-1 rounded-md bg-white text-[#0f294a] hover:bg-sky-100 transition">
-                Details &amp; Scroll ▸
-              </button>
-            </div>
-          </div>
+      const screenContent = mobile
+        ? `<div class="h-full w-full flex items-center justify-center bg-zinc-200 py-5 px-4">
+             <div class="iphone-frame">
+               <div class="iphone-island"></div>
+               <div class="h-full w-full overflow-y-auto pt-8 bg-white">
+                 <img src="${safeSrc}" alt="${site.title} — ${page.label}" class="w-full h-auto block" />
+               </div>
+             </div>
+           </div>`
+        : `<div class="h-full w-full overflow-y-auto bg-zinc-950">
+             <img src="${safeSrc}" alt="${site.title} — ${page.label}"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               class="w-full h-auto block" />
+             <div class="hidden h-full flex-col items-center justify-center p-6 text-center">
+               <span class="text-xs font-bold text-sky-300 uppercase">Missing File</span>
+               <span class="text-xs text-white/75 mt-1 break-all">${page.file}</span>
+             </div>
+           </div>`;
 
-          <div onclick="openDetailSidebar(${activeSiteIdx})" class="relative h-[420px] sm:h-[540px] overflow-y-auto cursor-pointer group bg-zinc-950">
-            <img src="${page.file}" alt="${site.title} — ${page.label}"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              class="w-full h-auto block" />
-            <div class="hidden h-full flex-col items-center justify-center p-6 text-center">
-              <span class="text-xs font-bold text-sky-300 uppercase">Missing File</span>
-              <span class="text-xs text-white/75 mt-1 break-all">${page.file}</span>
+      document.getElementById("siteSpotlight").innerHTML = `
+        <div class="macbook-stage ${macbookForeground ? 'is-foreground' : ''}">
+          <div class="rounded-2xl overflow-hidden border border-zinc-400/70 bg-zinc-100 shadow-xl">
+            <div class="px-5 py-3.5 bg-[#0f294a] text-white flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <h3 class="text-base sm:text-lg font-extrabold tracking-tight">${site.title}</h3>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white/15 text-sky-200">${pageIdx + 1} / ${site.pages.length}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${site.pages.map((pg, i) => `
+                  <button onclick="setSitePage('${site.id}', ${i})"
+                    class="text-xs font-bold px-3 py-1 rounded-md transition ${i === pageIdx ? 'bg-sky-400 text-[#0f294a]' : 'bg-white/15 text-white hover:bg-white/25'}">
+                    ${pg.label}
+                  </button>
+                `).join("")}
+                <button onclick="openDetailSidebar(${activeSiteIdx})"
+                  class="ml-2 text-xs font-extrabold px-3 py-1 rounded-md bg-white text-[#0f294a] hover:bg-sky-100 transition">
+                  Details &amp; Scroll ▸
+                </button>
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-6 bg-zinc-200/80">
+              <div class="macbook-lid" onclick="toggleMacbookForeground()">
+                <div class="macbook-notch"></div>
+                <div id="swipeViewport" class="relative h-[400px] sm:h-[500px] rounded-lg overflow-hidden bg-zinc-950 select-none cursor-grab active:cursor-grabbing">
+                  ${screenContent}
+                </div>
+              </div>
+              <div class="macbook-base"></div>
+              <div class="mt-4 flex items-center justify-between text-xs font-semibold text-[#0f294a]/75">
+                <span>Tip: Swipe left/right on the screen to switch views</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="stepSitePage(-1)" class="px-3 py-1 rounded bg-white border border-zinc-400/70 hover:bg-[#0f294a] hover:text-white transition">Prev View</button>
+                  <button onclick="stepSitePage(1)" class="px-3 py-1 rounded bg-white border border-zinc-400/70 hover:bg-[#0f294a] hover:text-white transition">Next View</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -689,6 +798,26 @@
           `).join("")}
         </div>
       `;
+
+      attachSwipeHandlers(document.getElementById("swipeViewport"), () => stepSitePage(1), () => stepSitePage(-1));
+    }
+
+    function attachSwipeHandlers(el, onLeft, onRight) {
+      if (!el) return;
+      let startX = 0;
+      let startY = 0;
+      el.addEventListener("pointerdown", (e) => {
+        startX = e.clientX;
+        startY = e.clientY;
+      });
+      el.addEventListener("pointerup", (e) => {
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) onLeft();
+          else onRight();
+        }
+      });
     }
 
     function renderWorkflowsGrid() {
@@ -700,7 +829,7 @@
         return `
           <article class="sky-card rounded-2xl overflow-hidden border border-white/40 flex flex-col">
             <button onclick="openLightbox('${fileEsc}', '${titleEsc}', '${driveEsc}')" class="h-48 bg-zinc-900 overflow-hidden relative group text-left">
-              <img src="${pg.file}" alt="${p.title}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
+              <img src="${encodeURI(pg.file)}" alt="${p.title}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />
             </button>
             <div class="p-5 flex-1 flex flex-col justify-between">
               <div>
@@ -721,6 +850,7 @@
         const idx = pageIndexState[c.id] || 0;
         const pg = c.pages[idx] || c.pages[0];
         const isPdf = pg.file.toLowerCase().endsWith(".pdf");
+        const safeSrc = encodeURI(pg.file);
         const titleEsc = escapeJs(`${c.title} — ${pg.label}`);
         const fileEsc = escapeJs(pg.file);
         const driveEsc = escapeJs(pg.drive);
@@ -745,9 +875,12 @@
                      <span class="inline-block text-[11px] font-extrabold uppercase px-3 py-1 rounded-full bg-sky-100 text-[#0284c7] border border-sky-300">PDF Certificate</span>
                      <div class="text-lg font-extrabold text-[#0f294a] mt-3">${pg.label}</div>
                      <div class="text-xs text-[#0f294a]/70 mt-1 max-w-xs break-all">${pg.file}</div>
-                     <span class="mt-4 text-xs font-bold text-[#0284c7] group-hover:underline">Click to view or open in Drive ↗</span>
+                     <div class="mt-4 flex flex-wrap items-center justify-center gap-2" onclick="event.stopPropagation()">
+                       <button onclick="openLightbox('${fileEsc}', '${titleEsc}', '${driveEsc}')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#0f294a] text-white hover:bg-[#0284c7] transition">Preview PDF</button>
+                       ${pg.drive ? `<a href="${pg.drive}" target="_blank" rel="noreferrer" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-[#0f294a] text-[#0f294a] hover:bg-[#0f294a] hover:text-white transition">Open in Drive ↗</a>` : ""}
+                     </div>
                    </div>`
-                : `<img src="${pg.file}" alt="${c.title} — ${pg.label}"
+                : `<img src="${safeSrc}" alt="${c.title} — ${pg.label}"
                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                      class="max-h-full max-w-full object-contain rounded-lg group-hover:scale-[1.02] transition" />
                    <div class="hidden w-full h-full rounded-xl bg-white border border-zinc-300 flex-col items-center justify-center p-6 text-center">
