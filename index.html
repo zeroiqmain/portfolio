@@ -34,8 +34,40 @@
     }
     .scroll-track::-webkit-scrollbar-thumb:hover { background: #0284c7; }
 
-    .headshot-blob {
-      border-radius: 63% 37% 54% 46% / 44% 58% 42% 56%;
+    /* Word-by-word unblur animation for main H1 */
+    .blur-word {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(8px);
+      animation: unblurWord 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes unblurWord {
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+    }
+
+    /* Post-H1 hero elements */
+    .hero-after-h1 {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: heroSettle 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--after-delay, 0.95s);
+    }
+    @keyframes heroSettle {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Static bottom fade mask on portrait (no blob cutout) */
+    .photo-fade-bottom {
+      -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
     }
 
     .reveal {
@@ -58,6 +90,15 @@
     .sky-card:hover {
       transform: translateY(-5px);
       box-shadow: 0 18px 32px -12px rgba(15, 41, 74, 0.28);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blur-word, .hero-after-h1 {
+        animation: none;
+        opacity: 1;
+        filter: none;
+        transform: none;
+      }
     }
   </style>
 </head>
@@ -86,17 +127,22 @@
 
   <!-- Hero -->
   <section class="max-w-6xl mx-auto px-6 pt-16 pb-10 grid lg:grid-cols-12 gap-10 items-center">
-    <div class="lg:col-span-8 reveal">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/25 border border-[#0284c7]/30 text-[#0f294a] text-xs font-bold mb-5">
+    <div class="lg:col-span-8">
+      <div class="hero-after-h1 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/25 border border-[#0284c7]/30 text-[#0f294a] text-xs font-bold mb-5" style="--after-delay: 0.9s;">
         Digital Marketing &amp; Growth • CRM &amp; Marketing Ops
       </div>
-      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#0f294a] leading-tight">
-        Building campaigns, websites, and conversion systems that turn attention into measurable growth.
+
+      <h1 id="heroTitle" class="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#0f294a] leading-tight">
+        <span class="blur-word" style="animation-delay: 0.05s;">Hi,</span>
+        <span class="blur-word" style="animation-delay: 0.25s;">I'm</span>
+        <span class="blur-word" style="animation-delay: 0.45s;">Danish.</span>
       </h1>
-      <p class="mt-5 text-base sm:text-lg text-[#0f294a]/85 max-w-2xl leading-relaxed font-medium">
+
+      <p class="hero-after-h1 mt-5 text-base sm:text-lg text-[#0f294a]/85 max-w-2xl leading-relaxed font-medium" style="--after-delay: 1.05s;">
         I help brands, media platforms, and campaigns grow across SEO, content, social, email, and web design—backed by hands-on CRM and automation systems (including GoHighLevel) to keep onboarding and follow-ups sharp.
       </p>
-      <div class="mt-8 flex flex-wrap gap-4">
+
+      <div class="hero-after-h1 mt-8 flex flex-wrap gap-4" style="--after-delay: 1.2s;">
         <a href="#sites" class="bg-[#0f294a] text-white font-bold px-6 py-3 rounded-lg hover:bg-[#0284c7] transition">
           Browse Sites
         </a>
@@ -106,16 +152,17 @@
       </div>
     </div>
 
-    <!-- Static Asymmetrical Headshot Cutout -->
-    <div class="lg:col-span-4 flex justify-center reveal">
+    <!-- Rectangular Photo with Static Bottom Fade (No Cutout) -->
+    <div class="lg:col-span-4 flex justify-center hero-after-h1" style="--after-delay: 1.0s;">
       <div class="relative w-64 sm:w-72">
-        <div class="headshot-blob relative w-full aspect-[4/5] bg-transparent border border-zinc-400/50 shadow-lg overflow-hidden">
+        <div class="relative w-full aspect-[4/5] overflow-hidden photo-fade-bottom">
           <img
-            src="images/me-cutout.png"
+            src="images/Me.jpeg"
             alt="Danish Javed"
-            onerror="if (this.dataset.fallback !== '1') { this.dataset.fallback='1'; this.src='images/Me.jpeg'; }"
+            onerror="if (this.dataset.fallback !== '1') { this.dataset.fallback='1'; this.src='images/me-cutout.png'; }"
             class="w-full h-full object-cover object-top"
           />
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#d4d4d8] to-transparent"></div>
         </div>
       </div>
     </div>
@@ -152,7 +199,7 @@
         <p class="text-[#0f294a]/80 text-sm mt-1 font-medium">Use the arrows to cycle sites, switch page tabs, or click the window to open details &amp; scroll every view.</p>
       </div>
       <div class="flex items-center gap-2">
-        <span id="siteCounter" class="text-xs font-bold text-[#0f294a]/75 mr-1">2 / 8</span>
+        <span id="siteCounter" class="text-xs font-bold text-[#0f294a]/75 mr-1">1 / 8</span>
         <button onclick="stepSite(-1)" aria-label="Previous website" class="w-10 h-10 rounded-lg bg-[#0f294a] text-white hover:bg-[#0284c7] transition font-bold">←</button>
         <button onclick="stepSite(1)" aria-label="Next website" class="w-10 h-10 rounded-lg bg-[#0f294a] text-white hover:bg-[#0284c7] transition font-bold">→</button>
       </div>
