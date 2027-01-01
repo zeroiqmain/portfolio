@@ -127,6 +127,22 @@
       border-radius: 9999px;
       background: #334155;
     }
+    .macbook-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      height: auto;
+      border-radius: 6px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #09090b;
+    }
+    @media (min-width: 640px) {
+      .macbook-viewport {
+        aspect-ratio: auto;
+        height: 500px;
+      }
+    }
     .macbook-base {
       height: 14px;
       width: calc(100% + 36px);
@@ -145,54 +161,6 @@
       height: 5px;
       background: #cbd5e1;
       border-radius: 0 0 6px 6px;
-    }
-
-    /* Crisp Vector iPhone Frame (never blurs, exact screen fit) */
-    .iphone-stage {
-      position: relative;
-      width: 268px;
-      aspect-ratio: 390 / 800;
-      margin: 0 auto;
-      user-select: none;
-    }
-    .iphone-screen-clip {
-      position: absolute;
-      inset: 5px;
-      border-radius: 34px;
-      overflow-y: auto;
-      overflow-x: hidden;
-      background: #09090b;
-      z-index: 1;
-      -webkit-mask-image: -webkit-radial-gradient(white, black);
-    }
-    .iphone-screen-clip img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .iphone-svg-overlay {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-        /* Mobile-only horizontal swipe carousel (desktop stays grid) */
-    @media (max-width: 767px) {
-      .mobile-swipe-row {
-        display: flex !important;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        gap: 1rem;
-        padding-bottom: 0.75rem;
-      }
-      .mobile-swipe-row > article {
-        flex: 0 0 86%;
-        scroll-snap-align: center;
-      }
     }
 
     /* Proportional MacBook bezel on narrow mobile screens */
@@ -221,6 +189,60 @@
       .macbook-base::after {
         width: 68px;
         height: 3px;
+      }
+    }
+
+    /* Crisp Vector iPhone Frame (never blurs, exact screen fit) */
+    .iphone-stage {
+      position: relative;
+      width: 268px;
+      max-width: 100%;
+      aspect-ratio: 390 / 800;
+      margin: 0 auto;
+      user-select: none;
+    }
+    .iphone-screen-clip {
+      position: absolute;
+      inset: 5px;
+      border-radius: 34px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #09090b;
+      z-index: 1;
+      -webkit-mask-image: -webkit-radial-gradient(white, black);
+    }
+    .iphone-screen-clip img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .iphone-svg-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Mobile-only horizontal swipe carousel (desktop stays grid) */
+    @media (max-width: 767px) {
+      #workflowsGrid,
+      #certsGrid {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 1rem;
+        padding-bottom: 0.75rem;
+      }
+      #workflowsGrid > article,
+      #certsGrid > article {
+        flex: 0 0 86% !important;
+        min-width: 86% !important;
+        scroll-snap-align: center;
       }
     }
 
@@ -325,23 +347,23 @@
     <div id="siteSpotlight" class="reveal"></div>
   </section>
 
-  <!-- Section 2: 3x2 Workflows Gallery -->
+  <!-- Section 2: 3x2 Workflows Gallery (swipeable row on mobile) -->
   <section id="workflows" class="max-w-6xl mx-auto px-6 py-12 border-t border-zinc-400/60">
     <div class="mb-6 reveal">
       <span class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">Section 02</span>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f294a]">Workflows &amp; Automation</h2>
-      <p class="text-[#0f294a]/80 text-sm mt-1 font-medium">All six sequences and messaging layers visible at a glance—click any card to inspect full-resolution.</p>
+      <p class="text-[#0f294a]/80 text-sm mt-1 font-medium">All six sequences and messaging layers visible at a glance—swipe on mobile or click any card to inspect full-resolution.</p>
     </div>
 
     <div id="workflowsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal"></div>
   </section>
 
-  <!-- Section 3: Large-Thumbnail Certifications Gallery -->
+  <!-- Section 3: Large-Thumbnail Certifications Gallery (swipeable row on mobile) -->
   <section id="certifications" class="max-w-6xl mx-auto px-6 py-12 border-t border-zinc-400/60">
     <div class="mb-6 reveal">
       <span class="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">Section 03</span>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f294a]">Certifications &amp; Credentials</h2>
-      <p class="text-[#0f294a]/80 text-sm mt-1 font-medium">Switch pills inside each panel; PDFs include a direct viewer modal plus a Drive fallback.</p>
+      <p class="text-[#0f294a]/80 text-sm mt-1 font-medium">Switch pills inside each panel; swipe on mobile. PDFs include a direct viewer modal plus a Drive fallback.</p>
     </div>
 
     <div id="certsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 reveal"></div>
@@ -373,7 +395,7 @@
     </div>
   </aside>
 
-  <!-- Lightbox Modal (Supports Images & PDFs + Swipe) -->
+  <!-- Lightbox Modal (Supports Images & PDFs) -->
   <div id="lightbox" class="hidden fixed inset-0 z-50 bg-[#0f294a]/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-zinc-200 border border-sky-400/50 rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between gap-4 px-5 py-3 border-b border-zinc-400/50 bg-zinc-100">
@@ -469,7 +491,7 @@
         description: "Judicial campaign website highlighting courtroom experience, ethics, endorsements, FAQs, tiered donation prompts, and text-update signups.",
         tags: ["Campaigns", "Landing Page", "Conversion"],
         pages: [
-          { label: "Desktop", file: "images/websites/Morse for Idaho/screencapture-app-op1776-location-BlWviZhz7Vyrg1cbGSYr-page-builder-WIUSj6VSxrfZg2WHKdLj-2026-11-30-20_48_46.png", drive: "https://drive.google.com/file/d/1ug1PbsX2exFRhuPl71ssUfe398o0Iu3P/view?usp=drivesdk" },
+          { label: "Desktop", file: "images/websites/Morse for Idaho/screencapture-app-op1776-location-BlWviZhz7Vyrg1cbGSYr-page-builder-WIUSj6VSxrfZg2WHKdLj-2026-11-30-20_48_46.png", drive: "https://drive.google.com/file/d/1ug1PbsX2exFRhuPl71ssUfe398o0Iu3P/view?usp=drivesdk" }
         ]
       },
       {
@@ -790,14 +812,14 @@
                <svg class="iphone-svg-overlay" viewBox="0 0 390 800" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                  <rect x="4" y="4" width="382" height="792" rx="54" stroke="#18181b" stroke-width="8"/>
                  <rect x="1.5" y="1.5" width="387" height="797" rx="56.5" stroke="#cbd5e1" stroke-width="3"/>
-                 <rect x="138" y="20" width="114" height="30" rx="15" fill="#09090b"/>
+                 <rect x="142" y="22" width="106" height="28" rx="14" fill="#09090b"/>
                </svg>
              </div>
            </div>`
         : `<div class="macbook-wrap">
              <div class="macbook-lid" onclick="toggleMacbookForeground()">
                <div class="macbook-notch"></div>
-               <div id="swipeViewport" class="relative h-[430px] sm:h-[500px] rounded-md overflow-y-auto bg-zinc-950 select-none cursor-grab active:cursor-grabbing">
+               <div id="swipeViewport" class="macbook-viewport select-none cursor-grab active:cursor-grabbing">
                  <img src="${safeSrc}" alt="${site.title} — ${page.label}"
                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                    class="w-full h-auto block" />
