@@ -179,6 +179,51 @@
       pointer-events: none;
     }
 
+        /* Mobile-only horizontal swipe carousel (desktop stays grid) */
+    @media (max-width: 767px) {
+      .mobile-swipe-row {
+        display: flex !important;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 1rem;
+        padding-bottom: 0.75rem;
+      }
+      .mobile-swipe-row > article {
+        flex: 0 0 86%;
+        scroll-snap-align: center;
+      }
+    }
+
+    /* Proportional MacBook bezel on narrow mobile screens */
+    @media (max-width: 639px) {
+      .macbook-lid {
+        padding: 10px 10px 12px;
+        border-width: 2px;
+        border-radius: 12px 12px 3px 3px;
+      }
+      .macbook-notch {
+        top: 10px;
+        width: 58px;
+        height: 10px;
+        border-radius: 0 0 6px 6px;
+      }
+      .macbook-notch::after {
+        width: 4px;
+        height: 4px;
+      }
+      .macbook-base {
+        height: 9px;
+        width: calc(100% + 20px);
+        margin-left: -10px;
+        border-radius: 0 0 8px 8px;
+      }
+      .macbook-base::after {
+        width: 68px;
+        height: 3px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .blur-word, .blur-para, .hero-after-h1 {
         animation: none;
